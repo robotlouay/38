@@ -3,28 +3,28 @@
 <title>المشروع 1: التحكم بإضاءة LED — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=6"><link rel="stylesheet" href="/38/platform/theme.css?v=6"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
  <h1><span class="num">1</span>التحكم بإضاءة LED</h1>
  <div class="en">LED Blink</div>
- <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 2 في الكتاب</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
- <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
+ <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill rl-refp">📖 المرجع: كتابك، صفحة 2</span><span class="pill">⏱ نحو 30 دقيقة</span><span class="pill">🧩 1 قطع</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
+ <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#rl-lab">🧪 المختبر</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
 <main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video poster="/38/platform/poster-38.jpg" controls preload="metadata" playsinline src="video.mp4"></video>
+ <section id="video"><h2><span class="i ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span>فيديو الشرح</h2>
+ <video poster="/38/platform/cv/38-01.jpg" controls preload="metadata" playsinline src="video.mp4"></video>
  <p style="margin:12px 0 0">أول مشروع لكل مبتدئ: نجعل الأردوينو يشغّل مصباح LED ويطفئه كل ثانية.</p></section>
 
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">مصباح LED أحمر<i>LED</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
+ <section id="parts"><h2><span class="i ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip ph"><img src="/38/platform/ph/led.webp" alt="" loading="lazy">مصباح LED أحمر<i>LED</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
 
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
+ <section id="wiring"><h2><span class="i ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg></span>مخطط التوصيل</h2>
  <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 1" onclick="document.getElementById('z').style.display='block'">
  <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
  <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>مصباح LED أحمر</td><td>+ الطرف الطويل</td><td><b class='pin' dir='ltr'>D13</b> <span>عبر مقاومة 220Ω</span></td></tr><tr><td>مصباح LED أحمر</td><td>− الطرف القصير</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
 
- <section id="src"><h2><span class="i">3</span>الكود</h2>
+ <section id="src"><h2><span class="i ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>الكود</h2>
  <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
  <div class="pane on">
  <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/01_led_blink.ino" download>⬇ تحميل 01_led_blink.ino</a></div>
@@ -54,13 +54,13 @@
 </pre></div>
  <div class="pane"><div class="mbnote">🧩 <b>mBlock 5</b>: اختر الجهاز <b>Arduino Uno</b> ثم وضع <b>Upload</b>، وأنشئ المتغيرات المستعملة من فئة Variables. <br>نفس منطق كود Arduino IDE مكتوباً بالبلوكات.</div><div class="mb"><img src="mblock.png" alt="كود mBlock 5 للمشروع 1" onclick="window.open(this.src)"></div><p style="margin:10px 0 0"><a class="btn ghost" href="mblock.png" download>⬇ تحميل صورة الكود</a></p></div></section>
 
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>الأردوينو يرسل HIGH (5V) إلى المنفذ 13 فيضيء الـ LED</li><li>ينتظر ثانية واحدة</li><li>يرسل LOW (0V) فينطفئ الـ LED</li><li>ينتظر ثانية ثم يكرر إلى ما لا نهاية</li></ol></section>
+ <section id="how"><h2><span class="i ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>كيف يعمل؟</h2><ol class="steps"><li>الأردوينو يرسل HIGH (5V) إلى المنفذ 13 فيضيء الـ LED</li><li>ينتظر ثانية واحدة</li><li>يرسل LOW (0V) فينطفئ الـ LED</li><li>ينتظر ثانية ثم يكرر إلى ما لا نهاية</li></ol></section>
 
  <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
  <div class="nav"><span></span><a class="btn ghost" href="../02/">المشروع 2 ←</a></div>
-</main>
+<script type="application/json" id="rl-labdata">{"parts": [{"n": "مصباح LED أحمر", "e": "LED", "ph": "led", "c": "#ef4444", "p": [{"l": "+ الطرف الطويل", "t": "D13", "r": "220Ω"}, {"l": "− الطرف القصير", "t": "GND", "r": ""}]}]}</script></main>
 <div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=5" defer></script></body></html>
+<script src="/38/platform/platform.js?v=6" defer></script></body></html>

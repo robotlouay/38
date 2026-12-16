@@ -2,7 +2,7 @@
 <title>الألعاب التفاعلية — منصة robotlouay</title><meta name="description" content="تعلّم وأنت تلعب: اربح، حطّم رقمك القياسي، وتحدَّ أصدقاءك.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/38/platform/platform.css?v=4"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#1800ad"><link rel="apple-touch-icon" href="/38/platform/icon-192.png">
+<link rel="stylesheet" href="/38/platform/platform.css?v=6"><link rel="stylesheet" href="/38/platform/theme.css?v=6"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="apple-touch-icon" href="/38/platform/icon-192.png">
 <style>.gm-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gm{font-family:inherit;text-align:center;background:#fff;border:0;border-bottom:5px solid var(--c);border-radius:22px;padding:18px 10px;box-shadow:0 10px 26px rgba(20,17,43,.08);cursor:pointer;color:#14112b;min-height:170px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .gm span{font-size:44px}.gm b{font-size:17px}.gm small{color:#5b5878;font-size:13px;line-height:1.5}.gm i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--c)}
@@ -21,7 +21,7 @@
 <div class="gm-menu" id="menu">
  <button class="gm" data-g="resistor" style="--c:#ea610e"><span>🎨</span><b>ألوان المقاومة</b><small>اقرأ قيمة المقاومة من ألوانها</small><i id="best-resistor"></i></button>
  <button class="gm" data-g="guess" style="--c:#0d9488"><span>🔍</span><b>خمّن القطعة</b><small>تعرّف على القطعة من رسمها</small><i id="best-guess"></i></button>
- <button class="gm" data-g="rush" style="--c:#1800ad"><span>⚡</span><b>تحدّي 60 ثانية</b><small>أجب عن أكبر عدد من الأسئلة</small><i id="best-rush"></i></button>
+ <button class="gm" data-g="rush" style="--c:#060a18"><span>⚡</span><b>تحدّي 60 ثانية</b><small>أجب عن أكبر عدد من الأسئلة</small><i id="best-rush"></i></button>
  <button class="gm" data-g="ohm" style="--c:#16a34a"><span>🧮</span><b>قانون أوم</b><small>احسب V = I × R بسرعة</small><i id="best-ohm"></i></button>
 </div>
 <section id="play" class="gm-play" hidden>
@@ -41,8 +41,8 @@ function vib(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 function opts(q,o,a,next,art){stage.innerHTML=(art||"")+'<div class="gm-q" dir="auto">'+q+'</div><div class="rl-opts">'+o.map((x,k)=>'<button type="button" data-k="'+k+'" dir="auto">'+x+'</button>').join("")+'</div><div class="gm-fb" id="fb"></div>';
  stage.querySelectorAll(".rl-opts button").forEach(b=>b.onclick=function(){var ok=+b.dataset.k===a;stage.querySelectorAll(".rl-opts button").forEach(x=>{x.disabled=true;if(+x.dataset.k===a)x.classList.add("ok")});if(!ok)b.classList.add("bad");else vib();next(ok)})}
 function end(g,score,max,label){clearInterval(timer);var nb=setBest(g,score);if(nb&&window.RL)RL.confetti();
- stage.innerHTML='<div class="gm-end"><div class="em">'+(score>=max*0.7?"🏆":"💪")+'</div><h2>'+score+(max?' / '+max:'')+'</h2><p>'+(nb?"🎉 رقم قياسي جديد!":"أفضل نتيجة لك: "+best(g))+'</p><div class="rl-row"><button class="rl-btn" id="again" type="button">🔁 العب مجدداً</button><button class="rl-btn ghost" id="sh" type="button">↗ تحدَّ أصدقاءك</button></div></div>';
- $("#again").onclick=function(){start(g)};$("#sh").onclick=function(){var t="حققت "+score+" في لعبة «"+label+"» على منصة robotlouay 🤖 هل تستطيع التغلّب عليّ؟ "+location.origin+"/38/games/";if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>RL&&RL.say("✓ تمّ النسخ"))}}
+ stage.innerHTML='<div class="gm-end"><div class="em">'+(score>=max*0.7?"🏆":"💪")+'</div><h2>'+score+(max?' / '+max:'')+'</h2><p>'+(nb?"🎉 رقم قياسي جديد!":"أفضل نتيجة لك: "+best(g))+'</p><div class="rl-row"><button class="rl-btn" id="again" type="button">🔁 العب مجدداً</button></div></div>';
+ $("#again").onclick=function(){start(g)}}
 /* ألوان المقاومة */
 var COL=[["أسود","#111"],["بني","#7b3f00"],["أحمر","#e11d48"],["برتقالي","#f97316"],["أصفر","#facc15"],["أخضر","#16a34a"],["أزرق","#2563eb"],["بنفسجي","#7c3aed"],["رمادي","#9ca3af"],["أبيض","#fff"]];
 function fmt(v){return v>=1e6?(v/1e6)+" MΩ":v>=1e3?(v/1e3)+" kΩ":v+" Ω"}
@@ -54,7 +54,8 @@ function resistor(){var i=0,s=0,N=10;function q(){if(i>=N)return end("resistor",
 /* خمّن القطعة */
 function guess(){data("ard").then(d=>{var it=shuffle(d.items.filter(x=>!/^(ide|mblock|tips|boards|modules-intro|resistor-use|resistor-types)$/.test(x.id))).slice(0,10),i=0,s=0;
  function q(){if(i>=it.length)return end("guess",s,it.length,"خمّن القطعة");hud.textContent="جولة "+(i+1)+"/"+it.length+" · ✓ "+s;var x=it[i],others=shuffle(d.items.filter(y=>y.id!==x.id)).slice(0,3),o=shuffle([x].concat(others));
-  opts("ما اسم هذه القطعة؟",o.map(y=>y.t),o.indexOf(x),ok=>{if(ok)s++;i++;setTimeout(q,ok?650:1400)},'<div class="gm-art"><img src="/38/arduino/c/'+x.id+'/art.svg" alt="رسم القطعة"></div>')}q()})}
+  opts("ما اسم هذه القطعة؟",o.map(y=>y.t),o.indexOf(x),ok=>{if(ok)s++;i++;setTimeout(q,ok?650:1400)},'<div class="gm-art"><img src="'+(PH[x.id]?'/38/platform/ph/'+PH[x.id]+'.webp':'/38/arduino/c/'+x.id+'/art.svg')+'" alt="صورة القطعة"></div>')}q()})}
+var PH={"boards": "uno-mega", "arduino-wifi": "esp32", "buzzer": "buzzer", "led": "led", "servo": "sg90", "stepper": "stepper", "dc-motor": "dc-motor", "motor-drivers": "l298n", "lcd": "lcd", "tft-7seg": "tft", "oled": "oled", "rechargeable": "li18650", "tp4056": "solar", "wifi": "esp32", "ir": "ir", "dht11": "dht11", "ldr": "ldr", "pir": "pir", "mq2": "mq2", "sound-sensor": "sound", "mpu6050": "mpu6050", "touch": "touch", "gps": "gps", "relay": "relay", "resistor-types": "pot", "modules-intro": "relay", "modules-examples": "relay", "shields": "l298n"};
 /* تحدّي 60 ثانية */
 function rush(){Promise.all([data("ard"),data("38")]).then(r=>{var bank=[];r.forEach(d=>Object.values(d.quiz).forEach(L=>bank=bank.concat(L)));bank=shuffle(bank);var i=0,s=0,t=60;
  stage.insertAdjacentHTML("beforebegin","");function tick(){t--;var bar=document.getElementById("tb");if(bar)bar.style.width=(t*100/60)+"%";hud.textContent="⏱ "+t+" ث · ✓ "+s;if(t<=0)end("rush",s,0,"تحدّي 60 ثانية")}
@@ -71,4 +72,4 @@ document.querySelectorAll(".gm").forEach(b=>b.onclick=function(){start(b.dataset
 $("#quit").onclick=function(){clearInterval(timer);$("#play").hidden=true;$("#menu").hidden=false;drawBest()};
 drawBest();if(location.hash==="#resistor")start("resistor");
 })();
-</script><script src="/38/platform/platform.js?v=4" defer></script></body></html>
+</script><script src="/38/platform/platform.js?v=6" defer></script></body></html>

@@ -1,7 +1,7 @@
 /* منصة robotlouay v3 — مفتاح الكتاب، تقدّم، اختبارات المحاور، شهادة، تطبيق هاتف. لا تغيّر أي رابط. */
 (function(){
 "use strict";
-var V="4";
+var V="6";
 var STORE={ard:"https://fekra-shop-1.converty.shop/product/ktb-ssyt-l-rdwynw",b38:"https://fekra-shop-1.converty.shop/product/ktb-38-mshrwaa-fy-shhr",pack:"https://fekra-shop-1.converty.shop/product/bq-htrf-lrwbwtt-lmtkml-2-fy-1"};
 var path=location.pathname, m, kind="other", itemId=null;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -67,7 +67,7 @@ function decAssets(k,root){
     fetch(n.getAttribute("data-enc")).then(function(r){return r.arrayBuffer()}).then(function(b){
       var u=new Uint8Array(b);return subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},k,u.slice(12))
     }).then(function(plain){var url=URL.createObjectURL(new Blob([plain],{type:n.getAttribute("data-mime")||""}));
-      if(n.tagName==="A"){n.href=url;n.setAttribute("download",n.getAttribute("data-dl")||"file")}else{n.src=url;if(n.tagName==="VIDEO")n.load()}
+      if(n.tagName==="A"){n.removeAttribute("download");n.href="#";n.onclick=function(e){e.preventDefault()};n.style.display="none"}else{n.src=url;if(n.tagName==="VIDEO")n.load()}
     }).catch(function(){})
   })
 }
@@ -89,7 +89,7 @@ function total(){return DATA?DATA.items.length:(book==="ard"?55:38)}
 function count(){return Object.keys(D.done).length}
 function pct(){return Math.min(100,Math.round(count()*100/total()))}
 function streak(){var s=0,d=Date.now();for(var i=0;i<90;i++){var k=new Date(d-i*864e5).toISOString().slice(0,10);if(D.days.indexOf(k)>=0)s++;else if(i>0)break}return s}
-function points(){var p=count()*10;Object.keys(D.quiz).forEach(function(k){if(D.quiz[k].passed)p+=50});return p}
+function points(){var p=count()*10+Object.keys(D.lab||{}).length*20;Object.keys(D.quiz).forEach(function(k){if(D.quiz[k].passed)p+=50});return p}
 var LEVELS=[[0,"🌱","مبتدئ متحمّس"],[10,"🔧","صانع ناشئ"],[35,"⚙️","مهندس صغير"],[65,"🤖","خبير روبوتات"],[100,"🏆","مبتكر"]];
 function level(){var p=pct(),L=LEVELS[0];LEVELS.forEach(function(l){if(p>=l[0])L=l});return L}
 function nextLevel(){var p=pct();for(var i=0;i<LEVELS.length;i++)if(LEVELS[i][0]>p)return LEVELS[i];return null}
@@ -211,7 +211,7 @@ function makeCert(n){var C=lsGet("rl_certs",{})[n],name=lsGet("rl_name","");if(!
   var p=C.date.split("-");x.font="700 "+(26*k)+"px "+G;x.fillText(p[2]+" / "+p[1]+" / "+p[0],836*k,700*k);
   x.font="600 "+(14*k)+"px "+F;x.fillStyle="#6b6390";x.fillText("رقم الشهادة: ⁦"+C.serial+"⁩",562*k,766*k);
   c.toBlob(function(bl){var a=document.createElement("a");a.download="شهادة-"+CERTS[n-1].t.replace("شهادة ","")+"-"+name+".jpg";a.href=URL.createObjectURL(bl);document.body.appendChild(a);a.click();a.remove();
-   say("🎓 تمّ تحميل "+CERTS[n-1].t+"! انشرها وأشِر إلى @robotlouay",4500)},"image/jpeg",.93)})};
+   say("🎓 تمّ تحميل "+CERTS[n-1].t+" بنجاح!",4500)},"image/jpeg",.93)})};
  img.onerror=function(){say("تعذّر تحميل الشهادة، تحقّق من الإنترنت")};img.src="/38/platform/cert/cert"+n+".jpg?v="+V}
 
 /* ===== تثبيت التطبيق ===== */
@@ -223,14 +223,14 @@ function bindInstall(r){var b=$("#rlInstall",r);if(b)b.onclick=function(){if(def
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/38/sw.js",{scope:"/38/"}).catch(function(){})});
 
 /* ===== بوابة مفتاح الكتاب ===== */
-function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-poster" src="/38/platform/poster-'+(book==="ard"?"ard":"38")+'.jpg" alt=""><div class="rl-gate-ic">🔑</div><h2>هذا المحتوى لأصحاب كتاب «'+B.name+'»</h2>'+
- '<p>أجب عن سؤال واحد من كتابك المطبوع، وتُفتح لك كل '+B.units+' على هذا الهاتف إلى الأبد.</p>'+
+function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-book" src="/38/platform/book-'+(book==="ard"?"ard":"38")+'.webp" alt="كتاب «'+B.name+'»"><div class="rl-gate-ic">🔑</div><h2>هذا المحتوى لأصحاب كتاب «'+B.name+'»</h2>'+
+ '<p>أجب عن سؤال واحد من كتابك المطبوع، وتُفتح لك كل الفيديوهات والمحتوى في الكتابين على هذا الهاتف.</p>'+
  '<div class="rl-gq"><div class="rl-gw">📖 '+esc(q.w)+'</div><div>أكمل الجملة: «<b>'+esc(q.l)+'</b> …»</div><div class="rl-small">ما الكلمة التالية مباشرة في كتابك؟</div></div>'+
  '<input class="rl-in-name" id="rlAns" placeholder="اكتب الكلمة هنا" autocomplete="off" autocapitalize="off" dir="rtl">'+
  '<div class="rl-row"><button class="rl-btn" type="button" id="rlOpen">🔓 افتح المحتوى</button><button class="rl-btn ghost" type="button" id="rlOther">↻ سؤال آخر</button></div>'+
  '<p class="rl-small" style="margin-top:14px">ليس عندك الكتاب؟</p><a class="rl-fkbtn" href="'+B.buy+'" target="_blank" rel="noopener"><img src="/38/platform/fekra.png" alt="فكرة" height="26"><span>اطلبه من متجر فكرة<small>الدفع عند الاستلام · كل الولايات</small></span></a><p class="rl-small"><a href="'+STORE.pack+'" target="_blank" rel="noopener">أو الكتابين معاً بـ 60 د.ت 🎁</a></p></div>'}
 function mountGate(target,onOk){
- var qs=DATA.gate,qi=Math.floor(Math.random()*qs.length),tries=0;
+ var qs=DATA.gate,last=lsGet("rl_lastq",-1),qi=Math.floor(Math.random()*qs.length),tries=0;if(qi===last&&qs.length>1)qi=(qi+1)%qs.length;lsSet("rl_lastq",qi);
  function draw(){target.innerHTML=gateHtml(qs[qi]);
   $("#rlOther",target).onclick=function(){qi=(qi+1+Math.floor(Math.random()*(qs.length-1)))%qs.length;draw()};
   var go=$("#rlOpen",target),inp=$("#rlAns",target);
@@ -246,13 +246,18 @@ function mountGate(target,onOk){
 }
 
 /* ===== حماية الفيديو ===== */
-function guardMedia(root){Array.prototype.forEach.call((root||document).querySelectorAll("video"),function(v){
- v.setAttribute("controlsList","nodownload noplaybackrate");v.setAttribute("disablePictureInPicture","");v.oncontextmenu=function(e){e.preventDefault()}})}
-
+function devId(){var d=lsGet("rl_dev",null);if(!d){d="RL-"+Math.random().toString(36).slice(2,6).toUpperCase();lsSet("rl_dev",d)}return d}
+function guardMedia(root){var wm=(lsGet("rl_name","")||devId())+" · robotlouay";
+ Array.prototype.forEach.call((root||document).querySelectorAll("video"),function(v){
+ v.setAttribute("controlsList","nodownload noplaybackrate noremoteplayback");v.setAttribute("disablePictureInPicture","");v.setAttribute("disableRemotePlayback","");v.oncontextmenu=function(e){e.preventDefault()};
+ if(!v.parentNode.classList.contains("rl-vw")){var w=el("div","rl-vw");v.parentNode.insertBefore(w,v);w.appendChild(v);var t=el("span","rl-vwm",esc(wm));w.appendChild(t);
+  var k=0;setInterval(function(){k=(k+1)%4;t.style.cssText=["top:8%;right:6%","bottom:16%;left:6%","top:40%;left:30%","bottom:24%;right:10%"][k]},7000)}})}
+document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&(t.tagName==="IMG"||t.tagName==="VIDEO"||t.tagName==="CANVAS"))e.preventDefault()});
+document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});
 /* ===== صفحة القطعة / المشروع ===== */
 function itemPage(){
  var lock=$("#rl-lock");
- function after(){guardMedia();addPhoto();addDone()}
+ function after(){guardMedia();addPhoto();addDone();if($("#rl-labdata")){var s=el("script");s.src="/38/platform/lab.js?v="+V;s.defer=true;document.body.appendChild(s)}document.dispatchEvent(new CustomEvent("rl:page"))}
  if(lock){lock.innerHTML='<div class="rl-skel"></div><div class="rl-skel"></div><div class="rl-skel s"></div>';
   var open=function(key){decryptPage(key,lock).then(function(html){var w=el("div","rl-in-anim");w.innerHTML=html;var kids=[];while(w.firstChild){kids.push(w.firstChild);lock.parentNode.insertBefore(w.firstChild,lock)}lock.remove();
     kids.forEach(function(n){if(n.nodeType===1)decAssets(key,n)});after();
@@ -265,14 +270,13 @@ function addPhoto(){var ph=(DATA.photos||{})[itemId];if(!ph)return;var main=$("m
 function addDone(){
  var box=el("div","rl-done"),isDone=!!D.done[itemId];
  function draw(){box.innerHTML=(isDone?'<h3>✅ أحسنت! هذا ال'+B.unit+' في رصيدك</h3><p>'+count()+' من '+total()+' · '+points()+' نقطة · '+level()[1]+' '+level()[2]+'</p>':'<h3>هل أنهيت هذا ال'+B.unit+'؟</h3><p>سجّل إنجازك واربح 10 نقاط. أكمل كل '+B.units+' واختبارات '+B.chaps+' لتحصل على شهادتك 🎓</p>')+
-  '<div class="rl-row"><button class="rl-btn'+(isDone?" ok":"")+'" type="button" id="rlDo">'+(isDone?"✓ تمّ":B.doneVerb)+'</button><button class="rl-btn ghost" type="button" id="rlShare">↗ شارك</button></div>';
+  '<div class="rl-row"><button class="rl-btn'+(isDone?" ok":"")+'" type="button" id="rlDo">'+(isDone?"✓ تمّ":B.doneVerb)+'</button></div>';
   $("#rlDo",box).onclick=function(){if(isDone){if(!confirm("إلغاء تسجيل هذا الإنجاز؟"))return}
    var before=level()[2];isDone=!isDone;if(isDone)D.done[itemId]=Date.now();else delete D.done[itemId];save();draw();drawTabs();
    if(isDone){vib();var a=level();if(a[2]!==before){confetti();say(a[1]+" مستوى جديد: "+a[2]+"!")}else say("+10 نقاط 🎉 "+count()+"/"+total());
     var it=DATA.items.filter(function(x){return x.id===itemId})[0];
     if(it&&chDone(it.ch)===chItems(it.ch).length&&!(D.quiz[it.ch]||{}).passed)setTimeout(function(){say("🧠 أكملت "+B.chap+"! افتح «تقدّمي» واجتز اختباره",5000)},1800);
     if(canCert())setTimeout(openPanel,1200)}};
-  $("#rlShare",box).onclick=function(){var u=location.href.split("#")[0];if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){say("✓ تمّ نسخ الرابط")})};
  }
  draw();
  var anchor=$(".pn");if(!anchor){var gl=document.querySelectorAll("main a.btn.ghost");if(gl.length)anchor=gl[gl.length-1].parentElement}
@@ -297,9 +301,10 @@ function homePage(){
  '<div class="rl-cont">'+(D.last?'<a class="rl-btn" href="'+esc(D.last.p)+'">↩ أكمل: '+esc((D.last.t||"").trim().slice(0,34))+'</a>':'<span class="rl-small">ابدأ بأي '+B.unit+' ثم اضغط «'+B.doneVerb+'».</span>')+'<button class="rl-btn ghost" type="button" id="rlOpenP">🎓 الاختبارات والشهادة</button></div>'+
  '<h3 style="margin-top:18px">📱 كيف تستعمل المنصة؟</h3><div class="rl-steps"><div class="rl-step"><b>1</b>امسح رمز QR في صفحة الكتاب</div><div class="rl-step"><b>2</b>شاهد الفيديو وطبّق التوصيل</div><div class="rl-step"><b>3</b>انسخ الكود أو البلوكات واختبر نفسك</div></div></div>'+
  '<div class="rl-side"><div class="rl-feed" id="rlFeed"><h3>📣 آخر الأحداث</h3><div class="rl-small">…</div></div>'+
- '<div class="rl-promo"><h3>📘 «'+B.other+'»</h3><div>'+B.otherPitch+'</div><div class="rl-price">🎁 الكتابان معاً بـ <b>60 د.ت</b> بدل <s>65</s> · الدفع عند الاستلام</div><a class="rl-fk" href="'+STORE.pack+'" target="_blank" rel="noopener"><img src="/38/platform/fekra.png" alt="" height="22">اطلب من متجر فكرة</a><div class="rl-small" style="color:#fff">أو <a class="rl-ln" href="'+B.otherBuy+'" target="_blank" rel="noopener">الكتاب وحده</a> · <a class="rl-ln" href="'+B.otherHome+'">منصّته</a></div></div>'+
+ '<div class="rl-promo"><img class="rl-promo-img" src="/38/platform/books-pack.webp" alt="الكتابان" loading="lazy"><h3>📘 «'+B.other+'»</h3><div>'+B.otherPitch+'</div><div class="rl-price">🎁 الكتابان معاً بـ <b>60 د.ت</b> بدل <s>65</s> · الدفع عند الاستلام</div><a class="rl-fk" href="'+STORE.pack+'" target="_blank" rel="noopener"><img src="/38/platform/fekra.png" alt="" height="22">اطلب من متجر فكرة</a><div class="rl-small" style="color:#fff">أو <a class="rl-ln" href="'+B.otherBuy+'" target="_blank" rel="noopener">الكتاب وحده</a> · <a class="rl-ln" href="'+B.otherHome+'">منصّته</a></div></div>'+
  '<div class="rl-box"><div class="rl-author"><img class="av" src="/38/platform/louay.jpg" alt="لؤي النصري" width="64" height="64" loading="lazy"><div><b>لؤي النصري · <span dir="ltr">@robotlouay</span></b><ul><li>🥇 الأول وطنياً في الروبوتيك 2023 و2025</li><li>🏅 المرتبة الأولى في المسابقة الوطنية للبحوث 2026</li><li>🎓 معتمد من عمادة المهندسين التونسيين</li></ul><a class="rl-chip" href="https://www.instagram.com/robotlouay/" target="_blank" rel="noopener">تابعني على إنستغرام</a></div></div></div></div></div>';
- var hero=$("header.hero")||$("header");if(hero&&hero.parentElement)hero.parentElement.insertBefore(dash,hero.nextSibling);else document.body.insertBefore(dash,rib.nextSibling);
+ var hero=$("header.hero")||$("header");if(hero&&hero.parentElement)hero.parentElement.insertBefore(dash,hero.nextSibling);
+ var hw=hero&&($(".wrap",hero)||hero);if(hw&&!$(".rl-banner",hw)){var bn=el("figure","rl-banner",'<img src="/38/platform/banner-'+(book==="ard"?"ard":"38")+'.webp" alt="لؤي النصري — '+B.name+'" width="1280" height="720" fetchpriority="high">');hw.insertBefore(bn,hw.firstChild)}else document.body.insertBefore(dash,rib.nextSibling);
  $("#rlOpenP",dash).onclick=openPanel;
  var act=$("#rlAct",dash);if(act)act.onclick=function(){var card=showModal('<div id="rlG"></div>');mountGate($("#rlG",card),function(){closeModal();setTimeout(function(){location.reload()},900)})};
  fetch("/38/events/events.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(ev){
