@@ -313,6 +313,10 @@ function homePage(){
 function evCard(e){return '<div class="rl-ev">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="rl-evic">'+esc(e.icon||"📣")+'</span>')+'<div><small>'+esc(e.date_label||e.date)+'</small><b>'+esc(e.title)+'</b>'+(e.text?'<p>'+esc(e.text)+'</p>':'')+(e.link?'<a href="'+esc(e.link)+'" target="_blank" rel="noopener">'+esc(e.link_label||"التفاصيل")+' ←</a>':'')+'</div></div>'}
 window.RL={evCard:evCard,say:say,confetti:confetti,book:book,B:B,data:function(){return DATA},D:D,save:save,openPanel:openPanel};
 
+/* ===== ظهور تدريجي ===== */
+function reveal(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+ Array.prototype.forEach.call(document.querySelectorAll("main section, .pc, .tile, .rl-box, .rl-promo, .rl-feed, .pt, .rl-part, .chap-h"),function(n,i){if(n.getBoundingClientRect().top<innerHeight)return;n.classList.add("rl-rv");io.observe(n)})}
+document.addEventListener("rl:ready",function(){setTimeout(reveal,60)});document.addEventListener("rl:page",function(){setTimeout(reveal,60)});
 /* ===== تشغيل ===== */
 drawTabs();
 fetch("/38/platform/data/"+book+".json?v="+V).then(function(r){return r.json()}).then(function(d){DATA=d;drawTabs();

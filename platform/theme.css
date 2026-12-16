@@ -191,3 +191,19 @@ h2 i.ic svg,h2 .i.ic svg{width:20px;height:20px}
 .rl-partsl img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid var(--line)}
 .rl-partsl span{margin-inline-start:6px}.rl-partsl b{display:block;font-size:15px}.rl-partsl small{color:#64748b}
 .rl-page-hero{background:radial-gradient(420px 260px at 100% 0,rgba(255,46,77,.45),transparent 70%),radial-gradient(420px 260px at 0 100%,rgba(37,99,235,.4),transparent 70%),linear-gradient(180deg,#0c1228,#060a18)!important}
+/* ── حركة وسلاسة ── */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+html{scroll-behavior:smooth}
+.rl-rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rl-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rl-rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.pc,.tile,.rl-btn,.pt,.rl-pp,.rl-pin,.toc a,.rl-tabs a,.rl-tabs button{transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
+.pc:hover,.tile:hover,.pt:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(6,10,24,.1)}
+.rl-btn:active,.rl-tabs a:active,.rl-tabs button:active{transform:scale(.95)}
+.hero h1,header.hero h1{animation:rlup .7s cubic-bezier(.2,.8,.2,1) both}
+.rl-banner{animation:rlzoom .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rlup{from{opacity:0;transform:translateY(16px)}}
+@keyframes rlzoom{from{opacity:0;transform:scale(.96)}}
+.hero .stat,header.hero .stat{animation:rlup .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .stat:nth-child(2){animation-delay:.08s}.hero .stat:nth-child(3){animation-delay:.16s}.hero .stat:nth-child(4){animation-delay:.24s}
