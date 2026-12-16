@@ -230,8 +230,13 @@ function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-book" src=
  '<div class="rl-row"><button class="rl-btn" type="button" id="rlOpen">🔓 افتح المحتوى</button><button class="rl-btn ghost" type="button" id="rlOther">↻ سؤال آخر</button></div>'+
  '<p class="rl-small" style="margin-top:14px">ليس عندك الكتاب؟</p><a class="rl-fkbtn" href="'+B.buy+'" target="_blank" rel="noopener"><img src="/38/platform/fekra.png" alt="فكرة" height="26"><span>اطلبه من متجر فكرة<small>الدفع عند الاستلام · كل الولايات</small></span></a><p class="rl-small"><a href="'+STORE.pack+'" target="_blank" rel="noopener">أو الكتابين معاً بـ 60 د.ت 🎁</a></p></div>'}
 function mountGate(target,onOk){
- var qs=DATA.gate,last=lsGet("rl_lastq",-1),qi=Math.floor(Math.random()*qs.length),tries=0;if(qi===last&&qs.length>1)qi=(qi+1)%qs.length;lsSet("rl_lastq",qi);
+ var qs=DATA.gate,last=lsGet("rl_lastq",-1),qi=Math.floor(Math.random()*qs.length),tries=0;if(qi===last&&qs.length>1)qi=(qi+1)%qs.length;
+ var same=[];qs.forEach(function(q,i){if(itemId&&q.p===itemId)same.push(i)});if(same.length){qi=same[Math.floor(Math.random()*same.length)];if(qi===last&&same.length>1)qi=same[(same.indexOf(qi)+1)%same.length]}
+ lsSet("rl_lastq",qi);
+ var fromBook=!document.referrer||document.referrer.indexOf(location.host)<0;
  function draw(){target.innerHTML=gateHtml(qs[qi]);
+  var gq=$(".rl-gq",target);if(gq&&qs[qi].p===itemId){gq.insertAdjacentHTML("afterbegin",'<div class="rl-same">📍 الكلمة موجودة في نفس صفحة هذا المشروع التي مسحت رمزها'+(qs[qi].pg?' — <b>صفحة '+qs[qi].pg+'</b>':'')+'</div>')}
+  if(fromBook){var g=$(".rl-gate",target);if(g)g.insertAdjacentHTML("afterbegin",'<div class="rl-welcome"><span>👋</span><div><b>أهلاً بك! وصلت من كتابك المطبوع</b><small>مرّة واحدة فقط: أجب عن السؤال، وبعدها تدخل مباشرة إلى كل الفيديوهات في كل مرة تمسح فيها أي رمز.</small></div></div>')}
   $("#rlOther",target).onclick=function(){qi=(qi+1+Math.floor(Math.random()*(qs.length-1)))%qs.length;draw()};
   var go=$("#rlOpen",target),inp=$("#rlAns",target);
   inp.addEventListener("keydown",function(e){if(e.key==="Enter")go.click()});
