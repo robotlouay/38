@@ -56,9 +56,9 @@ function tryAnswer(q,ans){
   return next();
 }
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open("robotlouay",1);r.onupgradeneeded=function(){r.result.createObjectStore("k")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
-function keyGet(){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k").objectStore("k").get(book);t.onsuccess=function(){res(t.result||null)};t.onerror=function(){res(null)}})}).catch(function(){return null})}
-function keyPut(k){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k","readwrite");t.objectStore("k").put(k,book);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
-function keyDel(){return idb().then(function(db){db.transaction("k","readwrite").objectStore("k").delete(book)}).catch(function(){})}
+function keyGet(){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k").objectStore("k").get(book);t.onsuccess=function(){if(t.result)return res(t.result);var u=db.transaction("k").objectStore("k").get(book==="ard"?"38":"ard");u.onsuccess=function(){res(u.result||null)};u.onerror=function(){res(null)}};t.onerror=function(){res(null)}})}).catch(function(){return null})}
+function keyPut(k){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k","readwrite");t.objectStore("k").put(k,"ard");t.objectStore("k").put(k,"38");t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+function keyDel(){return idb().then(function(db){db.transaction("k","readwrite").objectStore("k").delete("ard");db.transaction("k","readwrite").objectStore("k").delete("38")}).catch(function(){})}
 function decryptPage(k,box){
   return subtle.decrypt({name:"AES-GCM",iv:ub(box.dataset.iv)},k,ub(box.dataset.ct)).then(function(buf){return new TextDecoder().decode(buf)})
 }
@@ -100,7 +100,7 @@ function canCert(){return DATA&&count()>=total()&&quizzesPassed()>=DATA.chapters
 function badges(){var c=count(),h=Math.ceil(total()/2),qp=DATA?quizzesPassed():0;return[
  ["🚀","أول خطوة",c>=1],["🔥","5 إنجازات",c>=5],["💡","10 إنجازات",c>=10],["📅","3 أيام متتالية",streak()>=3],
  ["🧠","أول اختبار",qp>=1],["⭐","نصف الطريق",c>=h],["🎯","كل الاختبارات",DATA&&qp>=DATA.chapters.length],["🏆","الكتاب كاملاً",c>=total()]]}
-function hasKey(){return !!lsGet(KK,null)}
+function hasKey(){return !!(lsGet("rl_key_ard",null)||lsGet("rl_key_38",null))}
 function isFree(id){return DATA&&DATA.free.indexOf(id)>=0}
 
 /* ===== الشريط السفلي (تطبيق) ===== */
@@ -238,7 +238,7 @@ function mountGate(target,onOk){
   go.onclick=function(){if(!subtle){say("حدّث متصفّح هاتفك لفتح المحتوى");return}
    go.disabled=true;go.textContent="… نتحقّق";
    tryAnswer(qs[qi],inp.value).then(function(k){
-    if(k){keyPut(k);lsSet(KK,1);confetti();vib();say("🔓 مبروك! فُتح كتاب «"+B.name+"» على هذا الهاتف");onOk(k)}
+    if(k){keyPut(k);lsSet("rl_key_ard",1);lsSet("rl_key_38",1);confetti();vib();say("🔓 مبروك! فُتحت كل الفيديوهات والمحتوى على هذا الهاتف");onOk(k)}
     else{tries++;go.disabled=false;go.textContent="🔓 افتح المحتوى";inp.value="";
      say(tries>=3?"ليست الكلمة الصحيحة. جرّب سؤالاً آخر ↻":"ليست الكلمة الصحيحة، راجع كتابك 📖");if(tries>=3){tries=0;qi=(qi+1)%qs.length;setTimeout(draw,900)}}
    })}};
@@ -256,7 +256,7 @@ function itemPage(){
  if(lock){lock.innerHTML='<div class="rl-skel"></div><div class="rl-skel"></div><div class="rl-skel s"></div>';
   var open=function(key){decryptPage(key,lock).then(function(html){var w=el("div","rl-in-anim");w.innerHTML=html;var kids=[];while(w.firstChild){kids.push(w.firstChild);lock.parentNode.insertBefore(w.firstChild,lock)}lock.remove();
     kids.forEach(function(n){if(n.nodeType===1)decAssets(key,n)});after();
-    if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}},function(){keyDel();localStorage.removeItem(KK);lock.classList.add("rl-locked");mountGate(lock,open)})};
+    if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}},function(){keyDel();localStorage.removeItem("rl_key_ard");localStorage.removeItem("rl_key_38");lock.classList.add("rl-locked");mountGate(lock,open)})};
   keyGet().then(function(k){if(k)open(k);else{lock.classList.add("rl-locked");mountGate(lock,open)}});
  } else after();
 }
