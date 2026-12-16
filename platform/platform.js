@@ -90,7 +90,7 @@ function count(){return Object.keys(D.done).length}
 function pct(){return Math.min(100,Math.round(count()*100/total()))}
 function streak(){var s=0,d=Date.now();for(var i=0;i<90;i++){var k=new Date(d-i*864e5).toISOString().slice(0,10);if(D.days.indexOf(k)>=0)s++;else if(i>0)break}return s}
 function points(){var p=count()*10;Object.keys(D.quiz).forEach(function(k){if(D.quiz[k].passed)p+=50});return p}
-var LEVELS=[[0,"🌱","مبتدئ متحمّس"],[10,"🔧","صانع ناشئ"],[35,"⚙️","مهندس صغير"],[65,"🤖","خبير روبوتات"],[100,"🏆","مخترع"]];
+var LEVELS=[[0,"🌱","مبتدئ متحمّس"],[10,"🔧","صانع ناشئ"],[35,"⚙️","مهندس صغير"],[65,"🤖","خبير روبوتات"],[100,"🏆","مبتكر"]];
 function level(){var p=pct(),L=LEVELS[0];LEVELS.forEach(function(l){if(p>=l[0])L=l});return L}
 function nextLevel(){var p=pct();for(var i=0;i<LEVELS.length;i++)if(LEVELS[i][0]>p)return LEVELS[i];return null}
 function chItems(ch){return DATA.items.filter(function(it){return String(it.ch)===String(ch)})}
@@ -178,7 +178,7 @@ var CERTS=[
  {n:1,t:"شهادة المتعلّم",bk:"ard",chs:null,req:"كل بطاقات «أساسيات الأردوينو» واختبارات محاورها"},
  {n:2,t:"شهادة الصانع",bk:"38",chs:["b","m"],req:"مشاريع المستويين المبتدئ والمتوسط واختباراتهما"},
  {n:3,t:"شهادة الاحتراف",bk:"38",chs:["a","e"],req:"مشاريع المستويين المتقدّم والمتطوّر واختباراتهما"},
- {n:4,t:"شهادة المخترع",need:[1,2,3],req:"الشهادات الثلاث الأولى"}];
+ {n:4,t:"شهادة المبتكر",need:[1,2,3],req:"الشهادات الثلاث الأولى"}];
 var DS={};function dataOf(b){if(b===book&&DATA)return Promise.resolve(DATA);return DS[b]?Promise.resolve(DS[b]):fetch("/38/platform/data/"+b+".json?v="+V).then(function(r){return r.json()}).then(function(d){return DS[b]=d})}
 function stOf(b){return b===book?D:lsGet("rl_"+(b==="ard"?"ard":"38"),{done:{},quiz:{}})}
 function certProg(c,d){var st=stOf(c.bk),done=st.done||{},qz=st.quiz||{};
