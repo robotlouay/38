@@ -233,7 +233,7 @@ function mountGate(target,onOk){
  var qs=DATA.gate,last=lsGet("rl_lastq",-1),qi=Math.floor(Math.random()*qs.length),tries=0;if(qi===last&&qs.length>1)qi=(qi+1)%qs.length;
  var same=[];qs.forEach(function(q,i){if(itemId&&q.p===itemId)same.push(i)});if(same.length){qi=same[Math.floor(Math.random()*same.length)];if(qi===last&&same.length>1)qi=same[(same.indexOf(qi)+1)%same.length]}
  lsSet("rl_lastq",qi);
- var fromBook=!document.referrer||document.referrer.indexOf(location.host)<0;
+ var fromBook=kind==="item"&&(!document.referrer||document.referrer.indexOf(location.host)<0);
  function draw(){target.innerHTML=gateHtml(qs[qi]);
   var gq=$(".rl-gq",target);if(gq&&qs[qi].p===itemId){gq.insertAdjacentHTML("afterbegin",'<div class="rl-same">📍 الكلمة موجودة في نفس صفحة هذا المشروع التي مسحت رمزها'+(qs[qi].pg?' — <b>صفحة '+qs[qi].pg+'</b>':'')+'</div>')}
   if(fromBook){var g=$(".rl-gate",target);if(g)g.insertAdjacentHTML("afterbegin",'<div class="rl-welcome"><span>👋</span><div><b>أهلاً بك! وصلت من كتابك المطبوع</b><small>مرّة واحدة فقط: أجب عن السؤال، وبعدها تدخل مباشرة إلى كل الفيديوهات في كل مرة تمسح فيها أي رمز.</small></div></div>')}
@@ -311,12 +311,13 @@ function homePage(){
  var hero=$("header.hero")||$("header");if(hero&&hero.parentElement)hero.parentElement.insertBefore(dash,hero.nextSibling);
  var hw=hero&&($(".wrap",hero)||hero);if(hw&&!$(".rl-banner",hw)){var bn=el("figure","rl-banner",'<img src="/38/platform/banner-'+(book==="ard"?"ard":"38")+'.webp" alt="لؤي النصري — '+B.name+'" width="1280" height="720" fetchpriority="high">');hw.insertBefore(bn,hw.firstChild)}else document.body.insertBefore(dash,rib.nextSibling);
  $("#rlOpenP",dash).onclick=openPanel;
+ var ex=el("section","rl-explore rl-box");dash.parentNode.insertBefore(ex,dash.nextSibling);var xs=el("script");xs.src="/38/platform/explore.js?v="+V;document.body.appendChild(xs);
  var act=$("#rlAct",dash);if(act)act.onclick=function(){var card=showModal('<div id="rlG"></div>');mountGate($("#rlG",card),function(){closeModal();setTimeout(function(){location.reload()},900)})};
  fetch("/38/events/events.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(ev){
   var f=$("#rlFeed",dash);f.innerHTML='<h3>📣 آخر الأحداث</h3>'+ev.slice(0,3).map(evCard).join("")+'<a class="rl-more" href="/38/events/">كل الأحداث ←</a>'}).catch(function(){});
 }
 function evCard(e){return '<div class="rl-ev">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy">':'<span class="rl-evic">'+esc(e.icon||"📣")+'</span>')+'<div><small>'+esc(e.date_label||e.date)+'</small><b>'+esc(e.title)+'</b>'+(e.text?'<p>'+esc(e.text)+'</p>':'')+(e.link?'<a href="'+esc(e.link)+'" target="_blank" rel="noopener">'+esc(e.link_label||"التفاصيل")+' ←</a>':'')+'</div></div>'}
-window.RL={evCard:evCard,say:say,confetti:confetti,book:book,B:B,data:function(){return DATA},D:D,save:save,openPanel:openPanel};
+window.RL={hasKey:hasKey,unlock:function(cb){if(!DATA){say("لحظة…");return}var card=showModal('<div id="rlG"></div>');mountGate($("#rlG",card),function(){closeModal();cb&&cb()})},evCard:evCard,say:say,confetti:confetti,book:book,B:B,data:function(){return DATA},D:D,save:save,openPanel:openPanel};
 
 /* ===== ظهور تدريجي ===== */
 function reveal(){if(!("IntersectionObserver" in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});

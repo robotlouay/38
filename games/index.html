@@ -19,6 +19,9 @@
 <header class="rl-page-hero"><div class="w"><a class="rl-back" href="/38/" id="rlHome">→ المنصة</a><h1>🎮 الألعاب التفاعلية</h1><p>تعلّم وأنت تلعب: اربح، حطّم رقمك القياسي، وتحدَّ أصدقاءك.</p></div></header>
 <main class="rl-wrap">
 <div class="gm-menu" id="menu">
+ <button class="gm gm-hot" data-arena="kahoot" style="--c:#7c3aed"><span class="gm-ph gm-k">⚡</span><b>مسابقة robotlouay</b><small>على طريقة Kahoot · لاعب أو لاعبان وجهاً لوجه</small><i></i></button>
+ <button class="gm" data-arena="bughunt" style="--c:#dc2626"><span class="gm-ph gm-k">🐞</span><b>صيّاد الأخطاء</b><small>اكتشف السطر الخاطئ في الكود · 1 أو 2</small><i></i></button>
+ <button class="gm" data-arena="sortcode" style="--c:#0891b2"><span class="gm-ph gm-k">🧩</span><b>رتّب الكود</b><small>ابنِ البرنامج بالترتيب الصحيح · 1 أو 2</small><i></i></button>
  <button class="gm" data-g="resistor" style="--c:#ea610e"><span class="gm-ph"><img src="/38/platform/ph/resistor.webp" alt=""></span><b>ألوان المقاومة</b><small>اقرأ قيمة المقاومة من ألوانها</small><i id="best-resistor"></i></button>
  <button class="gm" data-g="guess" style="--c:#0d9488"><span class="gm-ph"><img src="/38/platform/ph/esp32b.webp" alt=""></span><b>خمّن القطعة</b><small>تعرّف على القطعة من صورتها الحقيقية</small><i id="best-guess"></i></button>
  <button class="gm" data-g="rush" style="--c:#060a18"><span class="gm-ph"><img src="/38/platform/ph/sg90.webp" alt=""></span><b>تحدّي 60 ثانية</b><small>أجب عن أكبر عدد من الأسئلة</small><i id="best-rush"></i></button>
@@ -68,8 +71,20 @@ function ohm(){var i=0,s=0,N=10;function q(){if(i>=N)return end("ohm",s,N,"قا�
  opts(qq,o.map(x=>x+unit),o.indexOf(ans),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1400)},'<div class="rl-small" style="text-align:center;margin-bottom:6px">V = I × R</div>')}q()}
 var G={resistor:resistor,guess:guess,rush:rush,ohm:ohm};
 function start(g){clearInterval(timer);cur=g;$("#menu").hidden=true;$("#play").hidden=false;stage=$("#stage");hud=$("#hud");stage.innerHTML="";G[g]();scrollTo(0,0)}
-document.querySelectorAll(".gm").forEach(b=>b.onclick=function(){start(b.dataset.g)});
+document.querySelectorAll(".gm[data-g]").forEach(b=>b.onclick=function(){start(b.dataset.g)});
 $("#quit").onclick=function(){clearInterval(timer);$("#play").hidden=true;$("#menu").hidden=false;drawBest()};
 drawBest();if(location.hash==="#resistor")start("resistor");
+})();
+</script><script src="/38/platform/arena.js?v=8" defer></script>
+<script>
+(function(){var FREE="guess";
+function key(){try{return !!(JSON.parse(localStorage.getItem("rl_key_ard"))||JSON.parse(localStorage.getItem("rl_key_38")))}catch(e){return false}}
+function marks(){document.querySelectorAll(".gm").forEach(function(b){var id=b.dataset.g||b.dataset.arena,old=b.querySelector(".gm-lk");if(old)old.remove();
+ if(id===FREE&&!key())b.insertAdjacentHTML("beforeend",'<em class="gm-lk free">مجانية للتجربة</em>');
+ else if(id!==FREE&&!key())b.insertAdjacentHTML("beforeend",'<em class="gm-lk">🔒 لأصحاب الكتاب</em>')})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gm");if(!b)return;var id=b.dataset.g||b.dataset.arena;
+ if(id===FREE||key())return;e.preventDefault();e.stopImmediatePropagation();
+ if(window.RL&&RL.unlock)RL.unlock(function(){marks();b.click()})},true);
+marks();
 })();
 </script><script src="/38/platform/platform.js?v=6" defer></script></body></html>
