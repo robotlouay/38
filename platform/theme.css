@@ -187,3 +187,7 @@ h2 i.ic svg,h2 .i.ic svg{width:20px;height:20px}
 
 .chip i{margin-inline-start:6px}
 .rl-promo-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.rl-partsl{display:flex;align-items:center;gap:6px;margin-top:14px;padding:10px;border-radius:18px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid var(--line);text-decoration:none;color:#0f172a}
+.rl-partsl img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid var(--line)}
+.rl-partsl span{margin-inline-start:6px}.rl-partsl b{display:block;font-size:15px}.rl-partsl small{color:#64748b}
+.rl-page-hero{background:radial-gradient(420px 260px at 100% 0,rgba(255,46,77,.45),transparent 70%),radial-gradient(420px 260px at 0 100%,rgba(37,99,235,.4),transparent 70%),linear-gradient(180deg,#0c1228,#060a18)!important}
