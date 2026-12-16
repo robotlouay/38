@@ -3,7 +3,7 @@
 <title>المشروع 3: التحكم في محرك السيرفو — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,69 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 8 في الكتاب</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نحرك ذراع السيرفو بدقة من 0 إلى 180 درجة ثم نعيده بسلاسة.</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">محرك السيرفو<i>Servo SG90</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 3" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>محرك السيرفو</td><td>إشارة (برتقالي)</td><td><b class='pin' dir='ltr'>D9</b> <span></span></td></tr><tr><td>محرك السيرفو</td><td>VCC (أحمر)</td><td><b class='pin' dir='ltr'>5V</b> <span></span></td></tr><tr><td>محرك السيرفو</td><td>GND (بني)</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/03_servo_sweep.ino" download>⬇ تحميل 03_servo_sweep.ino</a></div>
- <p><b>المكتبات المطلوبة</b> (من Arduino IDE ← Sketch ← Include Library ← Manage Libraries):</p><ul><li>Servo (مدمجة مع Arduino IDE)</li></ul>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 3: التحكم في محرك السيرفو (Servo Motor)</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  التوصيل (SG90):</span>
-<span class="c">    - السلك البني/الأسود  ← GND</span>
-<span class="c">    - السلك الأحمر         ← 5V</span>
-<span class="c">    - السلك البرتقالي/الأصفر (الإشارة) ← Pin 9</span>
-<span class="c">*/</span>
-
-<span class="k">#include</span> &lt;Servo.h&gt;
-
-Servo myServo;               <span class="c">// كائن يمثل المحرك</span>
-<span class="k">const</span> <span class="k">int</span> SERVO_PIN = <span class="n">9</span>;
-<span class="k">const</span> <span class="k">int</span> STEP_DELAY = <span class="n">15</span>;   <span class="c">// كلما زادت القيمة أصبحت الحركة أبطأ</span>
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  myServo.<span class="f">attach</span>(SERVO_PIN); <span class="c">// ربط المحرك بالمنفذ 9</span>
-  myServo.<span class="f">write</span>(<span class="n">90</span>);         <span class="c">// البدء من المنتصف</span>
-  <span class="f">delay</span>(<span class="n">1000</span>);
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="c">// من 0 إلى 180 درجة</span>
-  <span class="k">for</span> (<span class="k">int</span> angle = <span class="n">0</span>; angle &lt;= <span class="n">180</span>; angle++) {
-    myServo.<span class="f">write</span>(angle);
-    <span class="f">delay</span>(STEP_DELAY);
-  }
-  <span class="f">delay</span>(<span class="n">500</span>);
-  <span class="c">// العودة من 180 إلى 0 درجة</span>
-  <span class="k">for</span> (<span class="k">int</span> angle = <span class="n">180</span>; angle &gt;= <span class="n">0</span>; angle--) {
-    myServo.<span class="f">write</span>(angle);
-    <span class="f">delay</span>(STEP_DELAY);
-  }
-  <span class="f">delay</span>(<span class="n">500</span>);
-}
-</pre></div>
- <div class="pane"><div class="mbnote">🧩 <b>mBlock 5</b>: اختر الجهاز <b>Arduino Uno</b> ثم وضع <b>Upload</b>، وأنشئ المتغيرات المستعملة من فئة Variables. <br>نفس منطق كود Arduino IDE مكتوباً بالبلوكات.</div><div class="mb"><img src="mblock.png" alt="كود mBlock 5 للمشروع 3" onclick="window.open(this.src)"></div><p style="margin:10px 0 0"><a class="btn ghost" href="mblock.png" download>⬇ تحميل صورة الكود</a></p></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>مكتبة Servo.h تنشئ كائناً للمحرك</li><li>attach(9) تربطه بالمنفذ 9</li><li>حلقة for تزيد الزاوية درجة بدرجة</li><li>حلقة ثانية تعيده إلى 0°</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../02/">→ المشروع 2</a><a class="btn ghost" href="../04/">المشروع 4 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="CmLbpzEJeGrY7q3v" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>

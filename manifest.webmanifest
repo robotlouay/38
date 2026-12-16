@@ -1,0 +1,6 @@
+{"name":"منصة robotlouay — الروبوتيك بالعربي","short_name":"robotlouay","lang":"ar","dir":"rtl",
+"start_url":"/38/?src=app","scope":"/38/","display":"standalone","orientation":"portrait",
+"background_color":"#1800ad","theme_color":"#1800ad",
+"description":"منصة كتابَي «أساسيات الأردوينو» و«38 مشروع في شهر»: فيديو، توصيل، كود Arduino IDE و mBlock 5، اختبارات وشهادة.",
+"icons":[{"src":"/38/platform/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"/38/platform/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],
+"shortcuts":[{"name":"أساسيات الأردوينو","url":"/38/arduino/"},{"name":"الألعاب","url":"/38/games/"},{"name":"الأحداث","url":"/38/events/"}]}

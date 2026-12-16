@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الألعاب التفاعلية — منصة robotlouay</title><meta name="description" content="تعلّم وأنت تلعب: اربح، حطّم رقمك القياسي، وتحدَّ أصدقاءك.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/38/platform/platform.css?v=4"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#1800ad"><link rel="apple-touch-icon" href="/38/platform/icon-192.png">
+<style>.gm-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gm{font-family:inherit;text-align:center;background:#fff;border:0;border-bottom:5px solid var(--c);border-radius:22px;padding:18px 10px;box-shadow:0 10px 26px rgba(20,17,43,.08);cursor:pointer;color:#14112b;min-height:170px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm span{font-size:44px}.gm b{font-size:17px}.gm small{color:#5b5878;font-size:13px;line-height:1.5}.gm i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--c)}
+.gm-play{background:#fff;border-radius:24px;padding:16px;box-shadow:0 10px 26px rgba(20,17,43,.08)}
+.gm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.gm-x{font-family:inherit;border:0;background:#f1eff8;border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer}
+.gm-q{font-size:19px;font-weight:800;text-align:center;line-height:1.6;margin:10px 0 14px}
+.gm-art{background:#f7f6fc;border-radius:18px;padding:8px}.gm-art img{width:100%;height:auto;display:block}
+.gm-res{display:block;margin:6px auto 10px;max-width:100%}
+.gm-timer{height:10px;border-radius:99px;background:#ece8ff;overflow:hidden;margin-bottom:10px}.gm-timer i{display:block;height:100%;background:linear-gradient(90deg,#ea610e,#ffc90d);transition:width 1s linear}
+.gm-end{text-align:center}.gm-end h2{font-size:46px;margin:4px 0}.gm-end .em{font-size:64px}
+.gm-fb{text-align:center;font-weight:800;min-height:26px;margin-top:8px}
+@media(min-width:700px){.gm-menu{grid-template-columns:repeat(4,1fr)}}</style></head><body class="rl-page">
+<header class="rl-page-hero"><div class="w"><a class="rl-back" href="/38/" id="rlHome">→ المنصة</a><h1>🎮 الألعاب التفاعلية</h1><p>تعلّم وأنت تلعب: اربح، حطّم رقمك القياسي، وتحدَّ أصدقاءك.</p></div></header>
+<main class="rl-wrap">
+<div class="gm-menu" id="menu">
+ <button class="gm" data-g="resistor" style="--c:#ea610e"><span>🎨</span><b>ألوان المقاومة</b><small>اقرأ قيمة المقاومة من ألوانها</small><i id="best-resistor"></i></button>
+ <button class="gm" data-g="guess" style="--c:#0d9488"><span>🔍</span><b>خمّن القطعة</b><small>تعرّف على القطعة من رسمها</small><i id="best-guess"></i></button>
+ <button class="gm" data-g="rush" style="--c:#1800ad"><span>⚡</span><b>تحدّي 60 ثانية</b><small>أجب عن أكبر عدد من الأسئلة</small><i id="best-rush"></i></button>
+ <button class="gm" data-g="ohm" style="--c:#16a34a"><span>🧮</span><b>قانون أوم</b><small>احسب V = I × R بسرعة</small><i id="best-ohm"></i></button>
+</div>
+<section id="play" class="gm-play" hidden>
+ <div class="gm-top"><button class="gm-x" id="quit" type="button">✕ خروج</button><span id="hud"></span></div>
+ <div id="stage"></div>
+</section></main>
+<script>try{var b=JSON.parse(localStorage.getItem("rl_lastbook"));if(b==="ard")document.getElementById("rlHome").href="/38/arduino/"}catch(e){}</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},stage,hud,cur=null,timer=null;
+var DATA={};function data(b){return DATA[b]?Promise.resolve(DATA[b]):fetch("/38/platform/data/"+b+".json?v=3").then(r=>r.json()).then(d=>(DATA[b]=d))}
+function best(g){try{return +localStorage.getItem("rl_best_"+g)||0}catch(e){return 0}}
+function setBest(g,v){if(v>best(g)){try{localStorage.setItem("rl_best_"+g,v)}catch(e){}return true}return false}
+function drawBest(){["resistor","guess","rush","ohm"].forEach(g=>{var b=best(g);$("#best-"+g).textContent=b?"🏆 أفضل نتيجة: "+b:""})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function vib(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
+function opts(q,o,a,next,art){stage.innerHTML=(art||"")+'<div class="gm-q" dir="auto">'+q+'</div><div class="rl-opts">'+o.map((x,k)=>'<button type="button" data-k="'+k+'" dir="auto">'+x+'</button>').join("")+'</div><div class="gm-fb" id="fb"></div>';
+ stage.querySelectorAll(".rl-opts button").forEach(b=>b.onclick=function(){var ok=+b.dataset.k===a;stage.querySelectorAll(".rl-opts button").forEach(x=>{x.disabled=true;if(+x.dataset.k===a)x.classList.add("ok")});if(!ok)b.classList.add("bad");else vib();next(ok)})}
+function end(g,score,max,label){clearInterval(timer);var nb=setBest(g,score);if(nb&&window.RL)RL.confetti();
+ stage.innerHTML='<div class="gm-end"><div class="em">'+(score>=max*0.7?"🏆":"💪")+'</div><h2>'+score+(max?' / '+max:'')+'</h2><p>'+(nb?"🎉 رقم قياسي جديد!":"أفضل نتيجة لك: "+best(g))+'</p><div class="rl-row"><button class="rl-btn" id="again" type="button">🔁 العب مجدداً</button><button class="rl-btn ghost" id="sh" type="button">↗ تحدَّ أصدقاءك</button></div></div>';
+ $("#again").onclick=function(){start(g)};$("#sh").onclick=function(){var t="حققت "+score+" في لعبة «"+label+"» على منصة robotlouay 🤖 هل تستطيع التغلّب عليّ؟ "+location.origin+"/38/games/";if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>RL&&RL.say("✓ تمّ النسخ"))}}
+/* ألوان المقاومة */
+var COL=[["أسود","#111"],["بني","#7b3f00"],["أحمر","#e11d48"],["برتقالي","#f97316"],["أصفر","#facc15"],["أخضر","#16a34a"],["أزرق","#2563eb"],["بنفسجي","#7c3aed"],["رمادي","#9ca3af"],["أبيض","#fff"]];
+function fmt(v){return v>=1e6?(v/1e6)+" MΩ":v>=1e3?(v/1e3)+" kΩ":v+" Ω"}
+function resSvg(a,b,m){var c=[COL[a][1],COL[b][1],COL[m][1],"#d4af37"];return '<svg class="gm-res" viewBox="0 0 320 110" width="320" height="110" role="img" aria-label="مقاومة"><line x1="0" y1="55" x2="320" y2="55" stroke="#9aa0a6" stroke-width="6"/><rect x="70" y="22" width="180" height="66" rx="30" fill="#e8c99a" stroke="#c9a56f" stroke-width="3"/>'+[100,135,170,215].map((x,i)=>'<rect x="'+x+'" y="22" width="16" height="66" fill="'+c[i]+'" stroke="#0002"/>').join("")+'</svg><div class="rl-small" style="text-align:center">'+COL[a][0]+' · '+COL[b][0]+' · '+COL[m][0]+' · ذهبي</div>'}
+function resistor(){var i=0,s=0,N=10;function q(){if(i>=N)return end("resistor",s,N,"ألوان المقاومة");hud.textContent="جولة "+(i+1)+"/"+N+" · ✓ "+s;
+ var a=1+Math.floor(Math.random()*9),b=Math.floor(Math.random()*10),m=Math.floor(Math.random()*6),v=(a*10+b)*Math.pow(10,m);
+ var pool=[v,(b*10+a||1)*Math.pow(10,m),(a*10+b)*Math.pow(10,(m+1)%6),(a*10+b)*Math.pow(10,(m+5)%6),((a%9+1)*10+b)*Math.pow(10,m)];pool=[...new Set(pool)].slice(0,4);var o=shuffle(pool);
+ opts("ما قيمة هذه المقاومة؟",o.map(fmt),o.indexOf(v),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1300)},resSvg(a,b,m))}q()}
+/* خمّن القطعة */
+function guess(){data("ard").then(d=>{var it=shuffle(d.items.filter(x=>!/^(ide|mblock|tips|boards|modules-intro|resistor-use|resistor-types)$/.test(x.id))).slice(0,10),i=0,s=0;
+ function q(){if(i>=it.length)return end("guess",s,it.length,"خمّن القطعة");hud.textContent="جولة "+(i+1)+"/"+it.length+" · ✓ "+s;var x=it[i],others=shuffle(d.items.filter(y=>y.id!==x.id)).slice(0,3),o=shuffle([x].concat(others));
+  opts("ما اسم هذه القطعة؟",o.map(y=>y.t),o.indexOf(x),ok=>{if(ok)s++;i++;setTimeout(q,ok?650:1400)},'<div class="gm-art"><img src="/38/arduino/c/'+x.id+'/art.svg" alt="رسم القطعة"></div>')}q()})}
+/* تحدّي 60 ثانية */
+function rush(){Promise.all([data("ard"),data("38")]).then(r=>{var bank=[];r.forEach(d=>Object.values(d.quiz).forEach(L=>bank=bank.concat(L)));bank=shuffle(bank);var i=0,s=0,t=60;
+ stage.insertAdjacentHTML("beforebegin","");function tick(){t--;var bar=document.getElementById("tb");if(bar)bar.style.width=(t*100/60)+"%";hud.textContent="⏱ "+t+" ث · ✓ "+s;if(t<=0)end("rush",s,0,"تحدّي 60 ثانية")}
+ timer=setInterval(tick,1000);function q(){if(t<=0)return;var x=bank[i++%bank.length];opts(x.q,x.o,x.a,ok=>{if(ok)s++;hud.textContent="⏱ "+t+" ث · ✓ "+s;setTimeout(q,ok?350:900)},'<div class="gm-timer"><i id="tb" style="width:'+(t*100/60)+'%"></i></div>')}q()})}
+/* قانون أوم */
+function ohm(){var i=0,s=0,N=10;function q(){if(i>=N)return end("ohm",s,N,"قانون أوم");hud.textContent="جولة "+(i+1)+"/"+N+" · ✓ "+s;
+ var R=[100,220,330,470,1000,2200][Math.floor(Math.random()*6)],I=[0.005,0.01,0.02,0.015][Math.floor(Math.random()*4)],V=+(R*I).toFixed(2),k=Math.floor(Math.random()*3),qq,ans,unit;
+ if(k===0){qq="مقاومة "+R+" Ω يمرّ فيها تيار "+(I*1000)+" mA. ما الجهد V؟";ans=V;unit=" V"}else if(k===1){qq="جهد "+V+" V على مقاومة "+R+" Ω. ما التيار؟";ans=I*1000;unit=" mA"}else{qq="جهد "+V+" V وتيار "+(I*1000)+" mA. ما قيمة المقاومة؟";ans=R;unit=" Ω"}
+ var pool=[...new Set([ans,+(ans*2).toFixed(2),+(ans/2).toFixed(3),+(ans*10).toFixed(2)])],o=shuffle(pool);
+ opts(qq,o.map(x=>x+unit),o.indexOf(ans),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1400)},'<div class="rl-small" style="text-align:center;margin-bottom:6px">V = I × R</div>')}q()}
+var G={resistor:resistor,guess:guess,rush:rush,ohm:ohm};
+function start(g){clearInterval(timer);cur=g;$("#menu").hidden=true;$("#play").hidden=false;stage=$("#stage");hud=$("#hud");stage.innerHTML="";G[g]();scrollTo(0,0)}
+document.querySelectorAll(".gm").forEach(b=>b.onclick=function(){start(b.dataset.g)});
+$("#quit").onclick=function(){clearInterval(timer);$("#play").hidden=true;$("#menu").hidden=false;drawBest()};
+drawBest();if(location.hash==="#resistor")start("resistor");
+})();
+</script><script src="/38/platform/platform.js?v=4" defer></script></body></html>

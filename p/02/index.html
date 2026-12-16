@@ -3,7 +3,7 @@
 <title>المشروع 2: تشغيل الصوت والنغمات — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,89 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 5 في الكتاب</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نجعل الأردوينو يصدر إنذاراً متقطعاً ثم يعزف سلّماً موسيقياً بالدالة tone().</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">البازر (الطنان)<i>Passive Buzzer</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 2" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>البازر (الطنان)</td><td>+</td><td><b class='pin' dir='ltr'>D8</b> <span></span></td></tr><tr><td>البازر (الطنان)</td><td>−</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/02_buzzer_melody.ino" download>⬇ تحميل 02_buzzer_melody.ino</a></div>
- <p>لا يحتاج هذا المشروع إلى أي مكتبة إضافية.</p>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 2: تشغيل الصوت والنغمات (Buzzer)</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  التوصيل:</span>
-<span class="c">    - الطرف الموجب (+) للبازر ← Pin 8</span>
-<span class="c">    - الطرف السالب (−) للبازر ← GND</span>
-<span class="c">  ملاحظة: النغمات تحتاج بازر غير نشط (Passive Buzzer).</span>
-<span class="c">*/</span>
-
-<span class="k">const</span> <span class="k">int</span> BUZZER_PIN = <span class="n">8</span>;
-
-<span class="c">// ترددات النوتات الموسيقية بالهرتز</span>
-<span class="k">#define</span> NOTE_C4 <span class="n">262</span>
-<span class="k">#define</span> NOTE_D4 <span class="n">294</span>
-<span class="k">#define</span> NOTE_E4 <span class="n">330</span>
-<span class="k">#define</span> NOTE_F4 <span class="n">349</span>
-<span class="k">#define</span> NOTE_G4 <span class="n">392</span>
-<span class="k">#define</span> NOTE_A4 <span class="n">440</span>
-<span class="k">#define</span> NOTE_B4 <span class="n">494</span>
-<span class="k">#define</span> NOTE_C5 <span class="n">523</span>
-
-<span class="c">// لحن بسيط: سلّم موسيقي صاعد</span>
-<span class="k">int</span> melody[]    = { NOTE_C4, NOTE_D4, NOTE_E4, NOTE_F4, NOTE_G4, NOTE_A4, NOTE_B4, NOTE_C5 };
-<span class="k">int</span> durations[] = { <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">250</span>,     <span class="n">500</span> };
-<span class="k">const</span> <span class="k">int</span> NOTES_COUNT = <span class="f">sizeof</span>(melody) / <span class="f">sizeof</span>(melody[<span class="n">0</span>]);
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  <span class="f">pinMode</span>(BUZZER_PIN, OUTPUT);
-}
-
-<span class="c">// الطريقة 1: إنذار متقطع (تشغيل/إطفاء)</span>
-<span class="k">void</span> <span class="f">alarmBeep</span>(<span class="k">int</span> times) {
-  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; times; i++) {
-    <span class="f">tone</span>(BUZZER_PIN, <span class="n">1000</span>);   <span class="c">// نغمة 1000 هرتز</span>
-    <span class="f">delay</span>(<span class="n">200</span>);
-    <span class="f">noTone</span>(BUZZER_PIN);       <span class="c">// إيقاف الصوت</span>
-    <span class="f">delay</span>(<span class="n">200</span>);
-  }
-}
-
-<span class="c">// الطريقة 2: عزف لحن من مصفوفة</span>
-<span class="k">void</span> <span class="f">playMelody</span>() {
-  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; NOTES_COUNT; i++) {
-    <span class="f">tone</span>(BUZZER_PIN, melody[i], durations[i]);
-    <span class="f">delay</span>(durations[i] * <span class="n">1.3</span>);  <span class="c">// فاصل صغير بين النوتات</span>
-  }
-  <span class="f">noTone</span>(BUZZER_PIN);
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="f">alarmBeep</span>(<span class="n">3</span>);
-  <span class="f">delay</span>(<span class="n">1000</span>);
-  <span class="f">playMelody</span>();
-  <span class="f">delay</span>(<span class="n">2000</span>);
-}
-</pre></div>
- <div class="pane"><div class="mbnote">🧩 <b>mBlock 5</b>: اختر الجهاز <b>Arduino Uno</b> ثم وضع <b>Upload</b>، وأنشئ المتغيرات المستعملة من فئة Variables. <br>نسخة مطابقة: إنذار ثلاث نغمات ثم سلّم موسيقي.</div><div class="mb"><img src="mblock.png" alt="كود mBlock 5 للمشروع 2" onclick="window.open(this.src)"></div><p style="margin:10px 0 0"><a class="btn ghost" href="mblock.png" download>⬇ تحميل صورة الكود</a></p></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>tone(8, 1000) تولد نغمة 1000 هرتز</li><li>noTone(8) توقف الصوت</li><li>مصفوفة النوتات تُعزف واحدة تلو الأخرى</li><li>تتكرر الدورة كل ثانيتين</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../01/">→ المشروع 1</a><a class="btn ghost" href="../03/">المشروع 3 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="Mu4nfDw0cmRbRr7/" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>

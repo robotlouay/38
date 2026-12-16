@@ -3,7 +3,7 @@
 <title>المشروع 15: شاشة عرض النصوص والبيانات (LCD I2C) — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,80 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 44 في الكتاب</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نعرض رسالة ترحيبية ونصاً متحركاً على شاشة LCD تعمل بسلكين فقط (I2C).</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">شاشة LCD 16x2<i>LCD I2C</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 15" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>شاشة LCD 16x2</td><td>GND</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr><tr><td>شاشة LCD 16x2</td><td>VCC</td><td><b class='pin' dir='ltr'>5V</b> <span></span></td></tr><tr><td>شاشة LCD 16x2</td><td>SDA</td><td><b class='pin' dir='ltr'>A4</b> <span></span></td></tr><tr><td>شاشة LCD 16x2</td><td>SCL</td><td><b class='pin' dir='ltr'>A5</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/15_lcd_i2c.ino" download>⬇ تحميل 15_lcd_i2c.ino</a></div>
- <p><b>المكتبات المطلوبة</b> (من Arduino IDE ← Sketch ← Include Library ← Manage Libraries):</p><ul><li>LiquidCrystal I2C — Frank de Brabander</li></ul>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 15: شاشة عرض النصوص والبيانات (LCD 16x2 I2C)</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  المكتبة: LiquidCrystal I2C (Frank de Brabander)</span>
-<span class="c">  التوصيل:</span>
-<span class="c">    VCC → 5V   GND → GND   SDA → A4   SCL → A5</span>
-<span class="c">  إذا لم يظهر شيء: اضبط مقاومة التباين الزرقاء خلف الشاشة،</span>
-<span class="c">  أو جرّب العنوان 0x3F بدلاً من 0x27.</span>
-<span class="c">*/</span>
-
-<span class="k">#include</span> &lt;Wire.h&gt;
-<span class="k">#include</span> &lt;LiquidCrystal_I2C.h&gt;
-
-LiquidCrystal_I2C <span class="f">lcd</span>(0x27, <span class="n">16</span>, <span class="n">2</span>);   <span class="c">// العنوان، عدد الأعمدة، عدد الأسطر</span>
-
-<span class="k">const</span> <span class="k">char</span> message[] = <span class="s">&quot;   Welcome to robotlouay - 38 projects in a month   &quot;</span>;
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  lcd.<span class="f">init</span>();
-  lcd.<span class="f">backlight</span>();
-  lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">0</span>);
-  lcd.<span class="f">print</span>(<span class="s">&quot;Hello Arduino!&quot;</span>);
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="k">static</span> <span class="k">unsigned</span> <span class="k">long</span> lastScroll = <span class="n">0</span>;
-  <span class="k">static</span> <span class="k">int</span> pos = <span class="n">0</span>;
-
-  <span class="c">// السطر الثاني: نص متحرك كل 300ms</span>
-  <span class="k">if</span> (<span class="f">millis</span>() - lastScroll &gt;= <span class="n">300</span>) {
-    lastScroll = <span class="f">millis</span>();
-    <span class="k">char</span> window[<span class="n">17</span>];
-    <span class="k">int</span> len = <span class="f">strlen</span>(message);
-    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">16</span>; i++) window[i] = message[(pos + i) % len];
-    window[<span class="n">16</span>] = &#x27;\<span class="n">0</span>&#x27;;
-    lcd.<span class="f">setCursor</span>(<span class="n">0</span>, <span class="n">1</span>);
-    lcd.<span class="f">print</span>(window);
-    pos = (pos + <span class="n">1</span>) % len;
-  }
-
-  <span class="c">// عدّاد الثواني في نهاية السطر الأول</span>
-  lcd.<span class="f">setCursor</span>(<span class="n">14</span>, <span class="n">0</span>);
-  <span class="k">unsigned</span> <span class="k">long</span> s = (<span class="f">millis</span>() / <span class="n">1000</span>) % <span class="n">100</span>;
-  <span class="k">if</span> (s &lt; <span class="n">10</span>) lcd.<span class="f">print</span>(&#x27;<span class="n">0</span>&#x27;);
-  lcd.<span class="f">print</span>(s);
-}
-</pre></div>
- <div class="pane"><div class="note">هذا المشروع يعتمد على مكتبات أو لوحات غير متوفرة في mBlock 5، لذلك نستعمل Arduino IDE. انسخ الكود من تبويب Arduino IDE.</div></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>lcd.init() تهيئ الشاشة</li><li>setCursor(عمود، سطر) تحدد الموضع</li><li>print() تكتب النص</li><li>النص يتحرك كل 300ms</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../14/">→ المشروع 14</a><a class="btn ghost" href="../16/">المشروع 16 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="n48b88LHFy2f7sYM" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>

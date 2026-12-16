@@ -3,7 +3,7 @@
 <title>المشروع 11: التحكم في شدة إضاءة LED (PWM) — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,62 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 32 في الكتاب</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نستعمل إشارات PWM ليتدرج الـ LED من الانطفاء إلى أقصى سطوع ثم يعود (تأثير التنفس).</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">مصباح LED<i>LED</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 11" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>مصباح LED</td><td>+ الطرف الطويل</td><td><b class='pin' dir='ltr'>D9</b> <span>عبر مقاومة 220Ω</span></td></tr><tr><td>مصباح LED</td><td>− الطرف القصير</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/11_pwm_breathing_led.ino" download>⬇ تحميل 11_pwm_breathing_led.ino</a></div>
- <p>لا يحتاج هذا المشروع إلى أي مكتبة إضافية.</p>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 11: التحكم في شدة إضاءة LED (PWM) — تأثير التنفس</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  التوصيل:</span>
-<span class="c">    الطرف الطويل (+) للـ LED ← مقاومة 220Ω ← Pin 9 (~ يدعم PWM)</span>
-<span class="c">    الطرف القصير (−) ← GND</span>
-<span class="c">  منافذ PWM في Arduino Uno: 3، 5، 6، 9، 10، 11</span>
-<span class="c">*/</span>
-
-<span class="k">const</span> <span class="k">int</span> LED_PIN = <span class="n">9</span>;
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  <span class="f">pinMode</span>(LED_PIN, OUTPUT);
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="c">// زيادة السطوع تدريجياً من 0 إلى 255</span>
-  <span class="k">for</span> (<span class="k">int</span> b = <span class="n">0</span>; b &lt;= <span class="n">255</span>; b++) {
-    <span class="f">analogWrite</span>(LED_PIN, b);
-    <span class="f">delay</span>(<span class="n">8</span>);
-  }
-  <span class="c">// إنقاص السطوع تدريجياً من 255 إلى 0</span>
-  <span class="k">for</span> (<span class="k">int</span> b = <span class="n">255</span>; b &gt;= <span class="n">0</span>; b--) {
-    <span class="f">analogWrite</span>(LED_PIN, b);
-    <span class="f">delay</span>(<span class="n">8</span>);
-  }
-  <span class="f">delay</span>(<span class="n">300</span>);
-}
-</pre></div>
- <div class="pane"><div class="mbnote">🧩 <b>mBlock 5</b>: اختر الجهاز <b>Arduino Uno</b> ثم وضع <b>Upload</b>، وأنشئ المتغيرات المستعملة من فئة Variables. <br>نفس منطق كود Arduino IDE مكتوباً بالبلوكات.</div><div class="mb"><img src="mblock.png" alt="كود mBlock 5 للمشروع 11" onclick="window.open(this.src)"></div><p style="margin:10px 0 0"><a class="btn ghost" href="mblock.png" download>⬇ تحميل صورة الكود</a></p></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>analogWrite(9, قيمة) تقبل 0 إلى 255</li><li>حلقة for ترفع السطوع تدريجياً</li><li>حلقة ثانية تخفضه</li><li>يجب استعمال منفذ عليه علامة ~</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../10/">→ المشروع 10</a><a class="btn ghost" href="../12/">المشروع 12 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="xOBJpWdD7b0fGedP" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>

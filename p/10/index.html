@@ -3,7 +3,7 @@
 <title>المشروع 10: التحكم في الإضاءة عن بُعد — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,79 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 29 في الكتاب</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نستقبل أوامر ريموت الأشعة تحت الحمراء ونشغّل الإضاءة أو نطفئها من مكانك.</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">مستقبل الأشعة تحت الحمراء<i>IR Receiver VS1838B</i></span><span class="chip">LED<i>LED</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 10" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>مستقبل الأشعة تحت الحمراء</td><td>OUT</td><td><b class='pin' dir='ltr'>D11</b> <span></span></td></tr><tr><td>مستقبل الأشعة تحت الحمراء</td><td>GND</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr><tr><td>مستقبل الأشعة تحت الحمراء</td><td>VCC</td><td><b class='pin' dir='ltr'>5V</b> <span></span></td></tr><tr><td>LED</td><td>+ الطرف الطويل</td><td><b class='pin' dir='ltr'>D3</b> <span>عبر مقاومة 220Ω</span></td></tr><tr><td>LED</td><td>− الطرف القصير</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/10_ir_remote_light.ino" download>⬇ تحميل 10_ir_remote_light.ino</a></div>
- <p><b>المكتبات المطلوبة</b> (من Arduino IDE ← Sketch ← Include Library ← Manage Libraries):</p><ul><li>IRremote — الإصدار 4 أو أحدث</li></ul>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 10: التحكم في الإضاءة عن بُعد (IR Remote)</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  المكتبة: IRremote (الإصدار 4 أو أحدث) — Sketch &gt; Include Library &gt; Manage Libraries</span>
-<span class="c">  التوصيل (مستقبل VS1838B / KY-022):</span>
-<span class="c">    OUT → Pin 11   GND → GND   VCC → 5V</span>
-<span class="c">    LED ← 220Ω ← Pin 3</span>
-<span class="c"></span>
-<span class="c">  الخطوة 1: ارفع الكود وافتح Serial Monitor، واضغط أزرار الريموت لترى أكوادها.</span>
-<span class="c">  الخطوة 2: ضع الأكواد في BTN_ON و BTN_OFF و BTN_TOGGLE ثم ارفع الكود من جديد.</span>
-<span class="c">*/</span>
-
-<span class="k">#include</span> &lt;IRremote.hpp&gt;
-
-<span class="k">const</span> <span class="k">int</span> IR_PIN  = <span class="n">11</span>;
-<span class="k">const</span> <span class="k">int</span> LED_PIN = <span class="n">3</span>;
-
-<span class="c">// أكواد ريموت الكيت الشائع (NEC) — غيّرها حسب ما يظهر لك في Serial Monitor</span>
-<span class="k">const</span> <span class="k">uint16_t</span> BTN_ON     = 0x0C;   <span class="c">// الزر 1</span>
-<span class="k">const</span> <span class="k">uint16_t</span> BTN_OFF    = 0x18;   <span class="c">// الزر 2</span>
-<span class="k">const</span> <span class="k">uint16_t</span> BTN_TOGGLE = 0x40;   <span class="c">// زر OK</span>
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
-  <span class="f">pinMode</span>(LED_PIN, OUTPUT);
-  IrReceiver.<span class="f">begin</span>(IR_PIN, ENABLE_LED_FEEDBACK);
-  Serial.<span class="f">println</span>(<span class="s">&quot;Press remote buttons...&quot;</span>);
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="k">if</span> (IrReceiver.<span class="f">decode</span>()) {
-    <span class="k">uint16_t</span> cmd = IrReceiver.decodedIRData.command;
-    <span class="k">bool</span> isRepeat = IrReceiver.decodedIRData.flags &amp; IRDATA_FLAGS_IS_REPEAT;
-
-    <span class="k">if</span> (!isRepeat) {
-      Serial.<span class="f">print</span>(<span class="s">&quot;Command: 0x&quot;</span>);
-      Serial.<span class="f">println</span>(cmd, HEX);
-
-      <span class="k">if</span> (cmd == BTN_ON)          <span class="f">digitalWrite</span>(LED_PIN, HIGH);
-      <span class="k">else</span> <span class="k">if</span> (cmd == BTN_OFF)    <span class="f">digitalWrite</span>(LED_PIN, LOW);
-      <span class="k">else</span> <span class="k">if</span> (cmd == BTN_TOGGLE) <span class="f">digitalWrite</span>(LED_PIN, !<span class="f">digitalRead</span>(LED_PIN)); <span class="c">// زر واحد للتبديل</span>
-    }
-    IrReceiver.<span class="f">resume</span>();   <span class="c">// الاستعداد للإشارة التالية</span>
-  }
-}
-</pre></div>
- <div class="pane"><div class="note">هذا المشروع يعتمد على مكتبات أو لوحات غير متوفرة في mBlock 5، لذلك نستعمل Arduino IDE. انسخ الكود من تبويب Arduino IDE.</div></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>المستقبل يلتقط الكود المشفر من الريموت</li><li>مكتبة IRremote تفك الكود</li><li>الزر 1 يشغّل، الزر 2 يطفئ، OK يبدّل</li><li>الأكواد تظهر في Serial Monitor</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../09/">→ المشروع 9</a><a class="btn ghost" href="../11/">المشروع 11 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="8sWHuDPWbkVzGGSt" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>

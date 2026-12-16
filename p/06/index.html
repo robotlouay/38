@@ -3,7 +3,7 @@
 <title>المشروع 6: جهاز قياس المسافات — 38 مشروع في شهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css"></head>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="stylesheet" href="/38/platform/platform.css?v=5"><link rel="stylesheet" href="/38/platform/theme.css?v=5"><link rel="apple-touch-icon" href="/38/platform/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body style="--lc:#22b5fc">
 <nav class="top"><div class="wrap"><a class="logo" href="../../"><b>38</b>مشروع في شهر</a><div class="links"><a href="../../#lv-b">المبتدئ</a><a href="../../#lv-m">المتوسط</a><a href="../../#lv-a">المتقدم</a><a href="../../#lv-e">المتطور</a></div></div></nav>
 <header class="hero"><div class="wrap">
@@ -12,76 +12,8 @@
  <p style="margin:14px 0 0"><span class="lv">المستوى المبتدئ</span><span class="pill">📖 صفحة 17 في الكتاب</span><span class="pill">🧩 متوفر على mBlock 5</span></p>
  <div class="toc"><a href="#video">▶ الفيديو</a><a href="#parts">المكونات</a><a href="#wiring">التوصيل</a><a href="#src">الكود</a><a href="#how">كيف يعمل؟</a></div>
 </div></header>
-<main class="wrap">
- <section id="video"><h2><span class="i">▶</span>فيديو الشرح</h2>
- <video controls preload="metadata" playsinline src="video.mp4"></video>
- <p style="margin:12px 0 0">نقيس المسافة بالسنتيمتر باستعمال موجات فوق صوتية، تماماً مثل حساسات ركن السيارات.</p></section>
-
- <section id="parts"><h2><span class="i">1</span>المكونات</h2><div class="chips"><span class="chip">ARDUINO UNO<i>board</i></span><span class="chip">حساس المسافة<i>HC-SR04</i></span><span class="chip">أسلاك توصيل<i>Jumper Wires</i></span><span class="chip">لوحة تجارب<i>Breadboard</i></span></div></section>
-
- <section id="wiring"><h2><span class="i">2</span>مخطط التوصيل</h2>
- <img class="diag" src="wiring.png" alt="مخطط توصيل المشروع 6" onclick="document.getElementById('z').style.display='block'">
- <p style="color:var(--mut);font-size:14px;margin:8px 0 14px">اضغط على المخطط لتكبيره · <a href="wiring.svg" target="_blank">نسخة SVG عالية الدقة</a></p>
- <div style="overflow:auto"><table><thead><tr><th>القطعة</th><th>الطرف</th><th>يوصل إلى</th></tr></thead><tbody><tr><td>حساس المسافة</td><td>VCC</td><td><b class='pin' dir='ltr'>5V</b> <span></span></td></tr><tr><td>حساس المسافة</td><td>Trig</td><td><b class='pin' dir='ltr'>D9</b> <span></span></td></tr><tr><td>حساس المسافة</td><td>Echo</td><td><b class='pin' dir='ltr'>D10</b> <span></span></td></tr><tr><td>حساس المسافة</td><td>GND</td><td><b class='pin' dir='ltr'>GND</b> <span></span></td></tr></tbody></table></div></section>
-
- <section id="src"><h2><span class="i">3</span>الكود</h2>
- <div class="tabs"><button class="tab on" onclick="tab(0,this)">Arduino IDE</button><button class="tab" onclick="tab(1,this)">mBlock 5</button></div>
- <div class="pane on">
- <div class="codebar"><button class="btn" onclick="copyCode()">📋 نسخ الكود</button><a class="btn ghost" href="files/06_ultrasonic_distance.ino" download>⬇ تحميل 06_ultrasonic_distance.ino</a></div>
- <p>لا يحتاج هذا المشروع إلى أي مكتبة إضافية.</p>
- <pre class="code" id="code"><span class="c">/*</span>
-<span class="c">  المشروع 6: جهاز قياس المسافات (Ultrasonic HC-SR04)</span>
-<span class="c">  كتاب: 38 مشروع في شهر — لؤي النصري (@robotlouay)</span>
-<span class="c"></span>
-<span class="c">  التوصيل:</span>
-<span class="c">    VCC → 5V    Trig → Pin 9    Echo → Pin 10    GND → GND</span>
-<span class="c">  افتح Serial Monitor على سرعة 9600 لرؤية المسافة.</span>
-<span class="c">*/</span>
-
-<span class="k">const</span> <span class="k">int</span> TRIG_PIN = <span class="n">9</span>;
-<span class="k">const</span> <span class="k">int</span> ECHO_PIN = <span class="n">10</span>;
-
-<span class="k">void</span> <span class="f">setup</span>() {
-  Serial.<span class="f">begin</span>(<span class="n">9600</span>);
-  <span class="f">pinMode</span>(TRIG_PIN, OUTPUT);
-  <span class="f">pinMode</span>(ECHO_PIN, INPUT);
-}
-
-<span class="k">float</span> <span class="f">readDistanceCm</span>() {
-  <span class="c">// نبضة 10 ميكروثانية على Trig</span>
-  <span class="f">digitalWrite</span>(TRIG_PIN, LOW);
-  <span class="f">delayMicroseconds</span>(<span class="n">2</span>);
-  <span class="f">digitalWrite</span>(TRIG_PIN, HIGH);
-  <span class="f">delayMicroseconds</span>(<span class="n">10</span>);
-  <span class="f">digitalWrite</span>(TRIG_PIN, LOW);
-
-  <span class="c">// زمن عودة الصدى (مع مهلة 30ms ≈ 5 أمتار)</span>
-  <span class="k">long</span> duration = <span class="f">pulseIn</span>(ECHO_PIN, HIGH, <span class="n">30000</span>);
-  <span class="k">if</span> (duration == <span class="n">0</span>) <span class="k">return</span> -<span class="n">1</span>;          <span class="c">// لا يوجد صدى (خارج المدى)</span>
-  <span class="k">return</span> duration * <span class="n">0.034</span> / <span class="n">2</span>;           <span class="c">// سرعة الصوت 0.034 سم/µs ذهاباً وإياباً</span>
-}
-
-<span class="k">void</span> <span class="f">loop</span>() {
-  <span class="k">float</span> d = <span class="f">readDistanceCm</span>();
-  <span class="k">if</span> (d &lt; <span class="n">0</span>) {
-    Serial.<span class="f">println</span>(<span class="s">&quot;Out of range&quot;</span>);
-  } <span class="k">else</span> {
-    Serial.<span class="f">print</span>(<span class="s">&quot;Distance: &quot;</span>);
-    Serial.<span class="f">print</span>(d, <span class="n">1</span>);
-    Serial.<span class="f">println</span>(<span class="s">&quot; cm&quot;</span>);
-  }
-  <span class="f">delay</span>(<span class="n">300</span>);
-}
-</pre></div>
- <div class="pane"><div class="mbnote">🧩 <b>mBlock 5</b>: اختر الجهاز <b>Arduino Uno</b> ثم وضع <b>Upload</b>، وأنشئ المتغيرات المستعملة من فئة Variables. أضف إضافة <b>Ultrasonic Sensor</b> من Extensions. <br>نفس منطق كود Arduino IDE مكتوباً بالبلوكات.</div><div class="mb"><img src="mblock.png" alt="كود mBlock 5 للمشروع 6" onclick="window.open(this.src)"></div><p style="margin:10px 0 0"><a class="btn ghost" href="mblock.png" download>⬇ تحميل صورة الكود</a></p></div></section>
-
- <section id="how"><h2><span class="i">4</span>كيف يعمل؟</h2><ol class="steps"><li>نبضة 10µs على Trig تطلق الموجة</li><li>pulseIn() تقيس زمن عودة الصدى على Echo</li><li>المسافة = الزمن × 0.034 ÷ 2</li><li>النتيجة تظهر في Serial Monitor</li></ol></section>
-
- <div class="note">⚠ قبل توصيل الكهرباء: راجع كل سلك مع الجدول أعلاه، وتأكد من عدم وجود تماس بين 5V و GND. اختر اللوحة والمنفذ الصحيحين من قائمة Tools في Arduino IDE.</div>
- <div class="nav"><a class="btn ghost" href="../05/">→ المشروع 5</a><a class="btn ghost" href="../07/">المشروع 7 ←</a></div>
-</main>
-<div class="zoom" id="z" onclick="this.style.display='none'"><img src="wiring.png" alt=""></div>
+<main class="wrap"><div id="rl-lock" data-book="38" data-iv="1NlqdJOcL2Ys6Bpc" data-ct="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"><p style="text-align:center;padding:40px 10px;font-size:18px">🔒 هذا المحتوى لأصحاب الكتاب</p></div></main>
 <footer>كتاب «38 مشروع في شهر» — لؤي النصري · <span dir="ltr">@robotlouay</span> · <a href="https://fekralibrary.tn">fekralibrary.tn</a></footer>
 <script>function tab(i,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j==i))}
 function copyCode(){const t=document.getElementById('code').innerText;navigator.clipboard.writeText(t).then(()=>{const b=event.target;b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الكود',1600)})}</script>
-<script src="/38/platform/platform.js?v=2" defer></script></body></html>
+<script src="/38/platform/platform.js?v=5" defer></script></body></html>
