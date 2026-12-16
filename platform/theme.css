@@ -186,7 +186,7 @@ h2 i.ic svg,h2 .i.ic svg{width:20px;height:20px}
 .rl-lab-code .rl-small{color:#94a3b8;margin:8px 0 0}
 
 .chip i{margin-inline-start:6px}
-.rl-promo-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+
 .rl-partsl{display:flex;align-items:center;gap:6px;margin-top:14px;padding:10px;border-radius:18px;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1px solid var(--line);text-decoration:none;color:#0f172a}
 .rl-partsl img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid var(--line)}
 .rl-partsl span{margin-inline-start:6px}.rl-partsl b{display:block;font-size:15px}.rl-partsl small{color:#64748b}
@@ -241,3 +241,24 @@ html{scroll-behavior:smooth}
 @keyframes rlwave{20%{transform:rotate(16deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-4deg)}}
 .rl-same{background:#fffbeb;border:1px solid #fde68a;color:#713f12;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.7}
 .rl-homeic{display:inline-grid!important;place-items:center;color:#fff;font-style:normal}
+/* v7 — كتب مقصوصة وتأثيرات */
+.rl-promo-img{background:none!important;padding:0!important;box-shadow:none!important;width:min(86%,320px)!important;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55));animation:rlfloat 4.5s ease-in-out infinite}
+.rl-gate-book{transform:none;animation:rlfloat 4.5s ease-in-out infinite;filter:drop-shadow(0 20px 26px rgba(6,10,24,.35))}
+@keyframes rlfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.rl-promo{position:relative;overflow:hidden}
+.rl-promo::before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(255,201,13,.35),transparent 65%);pointer-events:none}
+.rl-fk,.rl-fkbtn,.rl-shop{position:relative;overflow:hidden}
+.rl-fk::after,.rl-fkbtn::after,.rl-shop::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:rlshine 3.2s ease-in-out infinite}
+@keyframes rlshine{0%,60%{left:-60%}100%{left:130%}}
+.rl-gate-ic{animation:rlkey 2.4s ease-in-out infinite}
+@keyframes rlkey{0%,100%{transform:rotate(0)}10%{transform:rotate(-14deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+.rl-tabs .on span{animation:rlpop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rlpop{from{transform:scale(.7)}}
+.rl-bar i{background:linear-gradient(90deg,var(--a1),var(--a2))!important;position:relative;overflow:hidden}
+.rl-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:rlshine2 2.2s linear infinite}
+@keyframes rlshine2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.rl-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);background-size:250% 100%;animation:rlsweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes rlsweep{0%,70%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.rl-promo-img,.rl-gate-book,.rl-gate-ic,.rl-fk::after,.rl-fkbtn::after,.rl-shop::after,.rl-bar i::after,.rl-banner::after{animation:none}}
+.rl-logos{display:inline-flex!important;align-items:center;gap:6px;direction:ltr;font:800 12px Cairo,sans-serif!important}
+.rl-logos img{width:18px;height:18px;object-fit:contain;background:#fff;border-radius:5px;padding:2px}
