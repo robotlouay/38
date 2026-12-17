@@ -406,3 +406,10 @@ header.hero .num{animation:rlglow 3s ease-in-out infinite}
 .rl-comm-a:active{transform:scale(.97)}
 .rl-comm-a b{font-size:26px;animation:rlbob 2.6s ease-in-out infinite}.rl-comm-a span{font-weight:900;font-size:15px;line-height:1.3}.rl-comm-a small{display:block;font-weight:600;font-size:11.5px;opacity:.85}
 .rl-comm-a.r{background:linear-gradient(135deg,#f59e0b,#ef4444)}.rl-comm-a.q{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.rl-more-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.rl-more-g a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:#fff;border:1px solid var(--line,#e7eaf3);font-weight:800;font-size:13px;color:#0b1220!important;text-decoration:none;text-align:center;transition:transform .18s,box-shadow .2s}
+.rl-more-g a b{font-size:26px;line-height:1;transition:transform .3s}
+.rl-more-g a:active{transform:scale(.95)}
+@media(hover:hover){.rl-more-g a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(6,10,24,.12)}.rl-more-g a:hover b{transform:scale(1.18) rotate(-8deg)}}
+.rl-rv.in .rl-more-g a b{animation:rlwig .7s cubic-bezier(.2,.8,.2,1) both}
+.rl-more-g a:nth-child(2) b{animation-delay:.08s!important}.rl-more-g a:nth-child(3) b{animation-delay:.16s!important}.rl-more-g a:nth-child(4) b{animation-delay:.24s!important}.rl-more-g a:nth-child(5) b{animation-delay:.32s!important}.rl-more-g a:nth-child(6) b{animation-delay:.4s!important}

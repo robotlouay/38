@@ -18,7 +18,8 @@ function bookPts(b){var D=ls("rl_"+b,{})||{};var p=Object.keys(D.done||{}).lengt
 function owns(b){return !!ls("rl_own_"+b,null)}
 function myScore(){var p38=owns("38")?bookPts("38"):0,pa=owns("ard")?bookPts("ard"):0;return {p38:p38,pard:pa,pts:p38+pa,raw38:bookPts("38"),raward:bookPts("ard")}}
 function prof(){return ls("rl_prof",null)}
-function pubName(p){return p.f+" "+(p.l||"").trim().charAt(0)}   // الاسم + الحرف الأول من اللقب (حماية الأطفال)
+function ini(l){l=(l||"").trim().replace(/^ال/,"");return l.charAt(0)}
+function pubName(p){return (p.f+" "+ini(p.l)).trim()}   // الاسم + الحرف الأول من اللقب (حماية الأطفال)
 /* ---- تسجيل الملكية ثم النقاط ---- */
 function registerOwner(c){var o={};if(owns("38"))o.o38=ls("rl_own_38");if(owns("ard"))o.oard=ls("rl_own_ard");if(!o.o38&&!o.oard)return Promise.reject(new Error("noowner"));
  var key="rl_ownreg_"+c.uid,sig=(o.o38?"a":"")+(o.oard?"b":"");if(ls(key,"")===sig)return Promise.resolve();
@@ -27,7 +28,7 @@ var lastPush=0;
 function pushScore(force){var p=prof();if(!p)return Promise.resolve(null);var s=myScore();if(!s.pts&&!force)return Promise.resolve(null);
  var sig=JSON.stringify([s.p38,s.pard,p.f,p.l,p.w]);if(!force&&ls("rl_lastpush","")===sig)return Promise.resolve(s);
  return fb().then(function(c){return registerOwner(c).then(function(){
-  return c.db.collection("players").doc(c.uid).set({f:p.f,li:(p.l||"").trim().charAt(0),w:p.w,p38:s.p38,pard:s.pard,pts:s.pts,ts:firebase.firestore.FieldValue.serverTimestamp()})}).then(function(){lsSet("rl_lastpush",sig);return s})})}
+  return c.db.collection("players").doc(c.uid).set({f:p.f,li:ini(p.l),w:p.w,p38:s.p38,pard:s.pard,pts:s.pts,ts:firebase.firestore.FieldValue.serverTimestamp()})}).then(function(){lsSet("rl_lastpush",sig);return s})})}
 /* ---- صفحة الترتيب ---- */
 var WIL=["أريانة","باجة","بن عروس","بنزرت","تطاوين","توزر","تونس","جندوبة","زغوان","سليانة","سوسة","سيدي بوزيد","صفاقس","قابس","قبلي","القصرين","قفصة","القيروان","الكاف","مدنين","المنستير","منوبة","المهدية","نابل","خارج تونس"];
 function rankPage(box){var s=myScore(),p=prof();
@@ -57,7 +58,7 @@ function proveOther(done){var other=owns("38")?"ard":"38";
   draw()})}
 /* محاولة الإجابة على سؤال كتاب آخر (نفس خوارزمية البوابة) */
 function RLTryBook(q,ans,bk,iter){var subtle=crypto.subtle;function ub(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
- function norm(s){return String(s).replace(/[ؗ-ًؚ-ْـ]/g,"").replace(/[إأآٱا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase().replace(/[^ء-يa-z0-9]/g,"")}
+ function norm(s){return String(s).replace(/[\u0617-\u061A\u064B-\u0652\u0640]/g,"").replace(/[إأآٱا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase().replace(/[^ء-يa-z0-9]/g,"")}
  var base=norm(ans);if(!base)return Promise.resolve(null);var vars=[base];if(base.indexOf("ال")===0)vars.push(base.slice(2));else vars.push("ال"+base);if(/^[وفب]/.test(base))vars.push(base.slice(1));var i=0;
  function next(){if(i>=vars.length)return Promise.resolve(null);var v=vars[i++];
   return subtle.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]).then(function(km){return subtle.deriveKey({name:"PBKDF2",salt:ub(q.s),iterations:iter||120000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"])})
@@ -76,14 +77,14 @@ function askPage(box){var p=prof();
   if(t.length<8){E.textContent="اكتب سؤالاً أوضح (8 أحرف على الأقل)";return}
   var c=window.RLClean?RLClean.check(t):{ok:true};if(!c.ok){E.textContent=c.why;return}
   btn.disabled=true;post(null,t,box.querySelector("#cmB").value).then(function(){box.querySelector("#cmQ").value="";E.textContent="";list()}).catch(function(e){E.textContent=errMsg(e)}).then(function(){btn.disabled=false})};
- function list(){var P=box.querySelector("#cmPosts");fb().then(function(c){var q=c.db.collection("posts").where("hid","==",false).orderBy("ts","desc").limit(40);return q.get().then(function(r){
-   var items=r.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return (x.rep||0)<3&&(!fil||x.b===fil)&&(!window.RLClean||RLClean.check(x.txt).ok)});
+ function list(){var P=box.querySelector("#cmPosts");fb().then(function(c){var q=c.db.collection("posts").orderBy("ts","desc").limit(60);return q.get().then(function(r){
+   var items=r.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return !x.hid&&(x.rep||0)<3&&(!fil||x.b===fil)&&(!window.RLClean||RLClean.check(x.txt).ok)});
    if(!items.length){P.innerHTML='<div class="cm-load">لا أسئلة بعد — اطرح أول سؤال! 💡</div>';return}
    P.innerHTML=items.map(function(x){return '<article class="cm-post" data-id="'+x.id+'"><header><span class="cm-av">'+esc((x.n||"?").charAt(0))+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.w)+' · '+ago(x.ts)+'</small><i class="cm-tag t'+esc(x.b)+'">'+(x.b==="38"?"38 مشروع":x.b==="ard"?"الأردوينو":"عام")+'</i></header><p dir="auto">'+esc(x.txt)+'</p><footer><button class="cm-ans-b" type="button">💬 '+(x.ans||0)+' إجابة</button><button class="cm-rep" type="button" title="تبليغ">🚩 تبليغ</button></footer><div class="cm-ans" hidden></div></article>'}).join("");
    P.querySelectorAll(".cm-post").forEach(function(a){var id=a.dataset.id;a.querySelector(".cm-ans-b").onclick=function(){var A=a.querySelector(".cm-ans");A.hidden=!A.hidden;if(!A.hidden)answers(id,A)};
     a.querySelector(".cm-rep").onclick=function(){if(!confirm("تبليغ عن هذا السؤال كمحتوى غير لائق؟"))return;report("posts/"+id,this)}})})}).catch(function(e){P.innerHTML='<div class="cm-load">تعذّر التحميل الآن.</div>';console.warn(e)})}
- function answers(id,A){A.innerHTML='<div class="cm-load">…</div>';fb().then(function(c){return c.db.collection("posts").doc(id).collection("ans").where("hid","==",false).orderBy("ts","asc").limit(50).get()}).then(function(r){
-   var items=r.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return (x.rep||0)<3&&(!window.RLClean||RLClean.check(x.txt).ok)});
+ function answers(id,A){A.innerHTML='<div class="cm-load">…</div>';fb().then(function(c){return c.db.collection("posts").doc(id).collection("ans").orderBy("ts","asc").limit(60).get()}).then(function(r){
+   var items=r.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return !x.hid&&(x.rep||0)<3&&(!window.RLClean||RLClean.check(x.txt).ok)});
    A.innerHTML=items.map(function(x){return '<div class="cm-a"><b>'+esc(x.n)+'</b> <small>'+esc(x.w)+' · '+ago(x.ts)+'</small><p dir="auto">'+esc(x.txt)+'</p><button class="cm-rep" type="button" data-a="'+x.id+'">🚩</button></div>'}).join("")+
     '<div class="cm-new sm"><textarea maxlength="500" rows="2" placeholder="اكتب إجابتك…"></textarea><button class="rl-btn" type="button">↩ أجب</button><div class="cm-err"></div></div>';
    A.querySelectorAll(".cm-a .cm-rep").forEach(function(b){b.onclick=function(){if(confirm("تبليغ عن هذه الإجابة؟"))report("posts/"+id+"/ans/"+b.dataset.a,b)}});
