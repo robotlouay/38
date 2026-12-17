@@ -2,7 +2,7 @@
 <title>الألعاب التفاعلية — منصة robotlouay</title><meta name="description" content="تعلّم وأنت تلعب: اربح، حطّم رقمك القياسي، وتحدَّ أصدقاءك.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/38/platform/platform.css?v=7"><link rel="stylesheet" href="/38/platform/theme.css?v=7"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="apple-touch-icon" href="/38/platform/icon-192.png">
+<link rel="stylesheet" href="/38/platform/platform.css?v=8"><link rel="stylesheet" href="/38/platform/theme.css?v=8"><link rel="manifest" href="/38/manifest.webmanifest"><meta name="theme-color" content="#060a18"><link rel="apple-touch-icon" href="/38/platform/icon-192.png">
 <style>.gm-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gm{font-family:inherit;text-align:center;background:#fff;border:0;border-bottom:5px solid var(--c);border-radius:22px;padding:18px 10px;box-shadow:0 10px 26px rgba(20,17,43,.08);cursor:pointer;color:#14112b;min-height:170px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .gm span{font-size:44px}.gm b{font-size:17px}.gm small{color:#5b5878;font-size:13px;line-height:1.5}.gm i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--c)}
@@ -43,7 +43,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function vib(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 function opts(q,o,a,next,art){stage.innerHTML=(art||"")+'<div class="gm-q" dir="auto">'+q+'</div><div class="rl-opts">'+o.map((x,k)=>'<button type="button" data-k="'+k+'" dir="auto">'+x+'</button>').join("")+'</div><div class="gm-fb" id="fb"></div>';
  stage.querySelectorAll(".rl-opts button").forEach(b=>b.onclick=function(){var ok=+b.dataset.k===a;stage.querySelectorAll(".rl-opts button").forEach(x=>{x.disabled=true;if(+x.dataset.k===a)x.classList.add("ok")});if(!ok)b.classList.add("bad");else vib();next(ok)})}
-function end(g,score,max,label){clearInterval(timer);var nb=setBest(g,score);if(nb&&window.RL)RL.confetti();
+function end(g,score,max,label){clearInterval(timer);var nb=setBest(g,score);if(window.RLAct)RLAct.add(Math.min(40,score*3),"g_"+g,{cap:80});if(nb&&window.RL)RL.confetti();
  stage.innerHTML='<div class="gm-end"><div class="em">'+(score>=max*0.7?"🏆":"💪")+'</div><h2>'+score+(max?' / '+max:'')+'</h2><p>'+(nb?"🎉 رقم قياسي جديد!":"أفضل نتيجة لك: "+best(g))+'</p><div class="rl-row"><button class="rl-btn" id="again" type="button">🔁 العب مجدداً</button></div></div>';
  $("#again").onclick=function(){start(g)}}
 /* ألوان المقاومة */
@@ -75,7 +75,7 @@ document.querySelectorAll(".gm[data-g]").forEach(b=>b.onclick=function(){start(b
 $("#quit").onclick=function(){clearInterval(timer);$("#play").hidden=true;$("#menu").hidden=false;drawBest()};
 drawBest();if(location.hash==="#resistor")start("resistor");
 })();
-</script><script src="/38/platform/arena.js?v=9" defer></script>
+</script><script src="/38/platform/arena.js?v=10" defer></script>
 <script>
 (function(){var FREE="guess";
 function key(){try{if(sessionStorage.getItem("rl_sess")!=="1")return false;return !!(JSON.parse(localStorage.getItem("rl_key_ard"))||JSON.parse(localStorage.getItem("rl_key_38")))}catch(e){return false}}
@@ -87,4 +87,4 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(window.RL&&RL.unlock)RL.unlock(function(){marks();b.click()})},true);
 marks();
 })();
-</script><script src="/38/platform/clean.js?v=7" defer></script><script src="/38/platform/platform.js?v=7" defer></script><script src="/38/platform/community.js?v=8" defer></script></body></html>
+</script><script src="/38/platform/clean.js?v=8" defer></script><script src="/38/platform/platform.js?v=8" defer></script><script src="/38/platform/community.js?v=9" defer></script></body></html>

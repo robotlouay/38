@@ -1,11 +1,1 @@
-/* robotlouay — تخزين للعمل دون إنترنت: الصفحات أولاً من الشبكة، والملفات الثابتة من الذاكرة */
-var C="rl-v7";
-self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["/38/","/38/arduino/","/38/platform/platform.js?v=7","/38/platform/platform.css?v=7","/38/platform/theme.css?v=7","/38/games/","/38/tools/","/38/events/"]).catch(function(){})}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);
- if(u.origin!==location.origin)return;
- if(/\.mp4$/.test(u.pathname))return;
- var html=r.mode==="navigate"||/\.json$/.test(u.pathname);
- if(html){e.respondWith(fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)});return res}).catch(function(){return caches.match(r).then(function(m){return m||caches.match("/38/")})}));return}
- e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(res){if(res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res})}));
-});
+var C="rl-v8";self.addEventListener("install",function(n){self.skipWaiting(),n.waitUntil(caches.open(C).then(function(t){return t.addAll(["/38/","/38/arduino/","/38/platform/platform.js?v=8","/38/platform/platform.css?v=8","/38/platform/theme.css?v=8","/38/games/","/38/tools/","/38/events/"]).catch(function(){})}))}),self.addEventListener("activate",function(n){n.waitUntil(caches.keys().then(function(t){return Promise.all(t.filter(function(e){return e!==C}).map(function(e){return caches.delete(e)}))}).then(function(){return self.clients.claim()}))}),self.addEventListener("fetch",function(n){var t=n.request;if(t.method==="GET"){var e=new URL(t.url);if(e.origin===location.origin&&!/\.mp4$/.test(e.pathname)){var i=t.mode==="navigate"||/\.json$/.test(e.pathname);if(i){n.respondWith(fetch(t).then(function(c){var r=c.clone();return caches.open(C).then(function(a){a.put(t,r)}),c}).catch(function(){return caches.match(t).then(function(c){return c||caches.match("/38/")})}));return}n.respondWith(caches.match(t).then(function(c){return c||fetch(t).then(function(r){if(r.ok){var a=r.clone();caches.open(C).then(function(o){o.put(t,a)})}return r})}))}}});
