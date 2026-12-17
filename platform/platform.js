@@ -329,4 +329,6 @@ fetch("/38/platform/data/"+book+".json?v="+V).then(function(r){return r.json()})
  if(kind==="item")itemPage();else if(kind==="home")homePage();else guardMedia();
  document.dispatchEvent(new CustomEvent("rl:ready"));
 }).catch(function(){var l=$("#rl-lock");if(l)l.innerHTML='<p style="text-align:center;padding:30px">تعذّر التحميل، تحقّق من الإنترنت ثم أعد فتح الصفحة.</p>'});
+
+document.addEventListener("click",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("rl-bkimg")&&t.src){var z=document.createElement("div");z.className="rl-bkzoom";z.innerHTML='<img alt="">';z.firstChild.src=t.src;z.onclick=function(){z.remove()};z.addEventListener("contextmenu",function(ev){ev.preventDefault()});document.body.appendChild(z)}});
 })();
