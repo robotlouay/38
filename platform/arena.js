@@ -19,9 +19,16 @@ function open(h){A.innerHTML='<div class="ar-top"><button type="button" class="a
 function close(){clearInterval(TM);A.hidden=true;A.innerHTML="";document.body.classList.remove("rl-noscroll")}
 function title(t){var x=A.querySelector(".ar-t");if(x)x.textContent=t}
 var TM=null;
+/* ---------- صور حقيقية للألعاب ---------- */
+var PHK=[[/servo|سيرفو|السيرفو/i,"sg90"],[/tone\(|buzzer|بازر|البازر|صفّارة|صفارة|نغم/i,"buzzer"],[/hc-?sr04|ultrasonic|فوق الصوتية|المسافة/i,"hcsr04"],[/dht|الحرارة والرطوبة/i,"dht11"],[/lm35|درجة الحرارة/i,"lm35"],[/rgb/i,"rgbled"],[/lcd|liquidcrystal|شاشة/i,"lcd"],[/oled/i,"oled"],[/7-?seg|سبع قطع|7 قطع/i,"7seg"],[/stepper|خطوي|الخطوة/i,"stepper"],[/l298|l293|driver|سائق المحرك|مشغل المحرك/i,"l298n"],[/relay|ريلاي|المرحل|مرحل/i,"relay"],[/bluetooth|hc-?05|بلوتوث|البلوتوث/i,"hc05"],[/rfid|بطاقة/i,"rfid"],[/\bir\b|remote|الأشعة تحت الحمراء|ريموت/i,"ir"],[/pir|الحركة/i,"pir"],[/ldr|ضوئي|الضوء|العتمة/i,"ldr"],[/mq-?2|غاز|الدخان/i,"mq2"],[/soil|التربة/i,"soil"],[/solar|شمسي|الشمسية/i,"solar"],[/flame|اللهب|حريق/i,"flame"],[/esp32|wi-?fi|واي فاي/i,"esp32"],[/potentiometer|مقاومة متغيرة|البوتنشيومتر|analogread|تناظري|analog/i,"pot"],[/input_pullup|button|زر|الزر|ضغط/i,"button"],[/resistor|مقاومة|أوم|Ω/i,"resistor"],[/battery|بطارية|18650/i,"li18650b"],[/9v/i,"bat9v"],[/motor|محرك/i,"dc-motor"],[/pwm|analogwrite|شدة الإضاءة|شدّة/i,"led"],[/led|ليد|مصباح|يومض|blink/i,"led"],[/serial|التسلسلي|usb/i,"usb"],[/atmega|المتحكم/i,"atmega-dip"],[/breadboard|لوحة التجارب/i,"led-circuit"],[/uno|أردوينو|الأردوينو|arduino|pinmode|digitalwrite|setup|loop/i,"uno-r3"]];
+function phFor(t){for(var i=0;i<PHK.length;i++)if(PHK[i][0].test(t))return "/38/platform/ph/"+PHK[i][1]+".webp";return null}
+function pj(){var n=1+Math.floor(Math.random()*38);return "/38/platform/bk/38-"+(n<10?"0":"")+n+".webp"}
+function strip(k){var h='<div class="ar-strip">',u={};for(var i=0;i<k;i++){var s=pj();if(u[s]){i--;continue}u[s]=1;h+='<img src="'+s+'" alt="" loading="lazy">'}return h+'</div>'}
+function phImg(t,cls){var s=phFor(t)||pj();return '<div class="'+(cls||"ar-ph")+'"><img src="'+s+'" alt=""></div>'}
+
 /* ---------- اختيار عدد اللاعبين ---------- */
 function setup(name,desc,cb,faceMode){
- var b=open('<div class="ar-setup"><h2>'+name+'</h2><p>'+desc+'</p><div class="ar-modes"><button type="button" data-n="1"><b>👤</b>لاعب واحد</button><button type="button" data-n="2"><b>👥</b>لاعبان '+(faceMode?'<small>وجهاً لوجه على نفس الهاتف</small>':'<small>بالتناوب على نفس الهاتف</small>')+'</button></div>'+
+ var b=open('<div class="ar-setup">'+strip(5)+'<h2>'+name+'</h2><p>'+desc+'</p><div class="ar-modes"><button type="button" data-n="1"><b>👤</b>لاعب واحد</button><button type="button" data-n="2"><b>👥</b>لاعبان '+(faceMode?'<small>وجهاً لوجه على نفس الهاتف</small>':'<small>بالتناوب على نفس الهاتف</small>')+'</button></div>'+
   '<div class="ar-names" hidden><input maxlength="14" placeholder="اسم اللاعب الأوّل" id="arN1"><input maxlength="14" placeholder="اسم اللاعب الثاني" id="arN2"><button type="button" class="ar-go">ابدأ ▶</button></div></div>');
  title(name);
  Array.prototype.forEach.call(b.querySelectorAll(".ar-modes button"),function(x){x.onclick=function(){var n=+x.dataset.n;
@@ -34,10 +41,10 @@ function podium(name,P,again){
  var b=open('<div class="ar-end"><div class="ar-trophy">🏆</div><h2>'+(P.length>1?(tie?"تعادل! 🤝":"الفائز: "+esc(sorted[0].n)):"نتيجتك")+'</h2>'+
   sorted.map(function(p,i){return '<div class="ar-score'+(i===0&&!tie?" w":"")+'"><span>'+(i===0&&!tie?"🥇":"🥈")+' '+esc(p.n)+'</span><b>'+p.s+'</b></div>'}).join("")+
   '<p class="ar-best">أفضل نتيجة على هذا الهاتف: <b>'+Math.max(best,sorted[0].s)+'</b></p><div class="ar-row"><button type="button" class="ar-btn" id="arAg">🔁 العب مرة أخرى</button><button type="button" class="ar-btn g" id="arOut">خروج</button></div>'+
-  '<p class="ar-book">📖 كل الأسئلة من كتابيك «أساسيات الأردوينو» و«38 مشروع في شهر» — راجعهما لتتفوّق!</p></div>');
+  strip(4)+'<p class="ar-book">📖 كل الأسئلة من كتابيك «أساسيات الأردوينو» و«38 مشروع في شهر» — راجعهما لتتفوّق!</p></div>');
  title(name);SND.win();if(window.RL&&RL.confetti)RL.confetti();
  b.querySelector("#arAg").onclick=again;b.querySelector("#arOut").onclick=close}
-function pass(p,cb){var b=open('<div class="ar-pass"><div class="ar-phone">📱</div><h2>دور '+esc(p.n)+'</h2><p>سلّم الهاتف إلى '+esc(p.n)+' ثم اضغط «جاهز».</p><button type="button" class="ar-btn">جاهز ▶</button></div>');b.querySelector("button").onclick=function(){SND.go();cb()}}
+function pass(p,cb){var b=open('<div class="ar-pass">'+phImg('', 'ar-ph big')+'<div class="ar-phone">📱</div><h2>دور '+esc(p.n)+'</h2><p>سلّم الهاتف إلى '+esc(p.n)+' ثم اضغط «جاهز».</p><button type="button" class="ar-btn">جاهز ▶</button></div>');b.querySelector("button").onclick=function(){SND.go();cb()}}
 
 /* =========================================================
    1) مسابقة على طريقة Kahoot
@@ -47,7 +54,7 @@ function bank(){return Promise.all(["ard","38"].map(function(b){return fetch("/3
 function kahoot(){setup("مسابقة robotlouay ⚡","10 أسئلة سريعة من الكتابين. كلّما أجبت أسرع ربحت نقاطاً أكثر (حتى 1000 نقطة للسؤال).",function(P){bank().then(function(all){
  var qs=shuffle(all).slice(0,10),i=0,T=20,two=P.length>1;
  P.forEach(function(p){p.st=0});
- function half(pi,q){return '<div class="kh-half p'+pi+'"><div class="kh-pl"><b>'+esc(P[pi].n)+'</b><span class="kh-sc">'+P[pi].s+'</span><span class="kh-st"></span></div><div class="kh-q">'+esc(q.q)+'</div><div class="kh-opts">'+
+ function half(pi,q){return '<div class="kh-half p'+pi+'"><div class="kh-pl"><b>'+esc(P[pi].n)+'</b><span class="kh-sc">'+P[pi].s+'</span><span class="kh-st"></span></div>'+phImg(q.q+' '+q.o.join(' '),'kh-ph')+'<div class="kh-q">'+esc(q.q)+'</div><div class="kh-opts">'+
   q.o.map(function(o,k){return '<button type="button" class="kh-o c'+k+'" data-p="'+pi+'" data-k="'+k+'"><i>'+SH[k]+'</i><span dir="auto">'+esc(o)+'</span></button>'}).join("")+'</div><div class="kh-msg"></div></div>'}
  function round(){if(i>=qs.length){podium("مسابقة robotlouay",P,kahoot);return}
   var q=qs[i],t0=Date.now(),ans={},left=T;
@@ -92,7 +99,7 @@ function bughunt(){setup("صيّاد الأخطاء 🐞","في كل كود سط
  function turn(){if(ti>=turns.length){podium("صيّاد الأخطاء",P,bughunt);return}var tr=turns[ti],i=0;
   function go(){if(i>=tr.list.length){ti++;if(ti<turns.length)pass(P[turns[ti].p],turn);else turn();return}
    var g=tr.list[i],t0=Date.now(),done=false;
-   var b=open('<div class="bh"><div class="bh-hud"><span>'+esc(P[tr.p].n)+'</span><span>'+(i+1)+'/'+tr.list.length+'</span><b>'+P[tr.p].s+'</b></div><h3>أين الخطأ؟ 🔍</h3><div class="bh-code" dir="ltr">'+g.c.map(function(l,k){return '<button type="button" data-k="'+k+'"><i>'+(k+1)+'</i><code>'+esc(l)+'</code></button>'}).join("")+'</div><div class="bh-msg"></div></div>');
+   var b=open('<div class="bh"><div class="bh-hud"><span>'+esc(P[tr.p].n)+'</span><span>'+(i+1)+'/'+tr.list.length+'</span><b>'+P[tr.p].s+'</b></div>'+phImg(g.c.join(' '),'ar-ph sm')+'<h3>أين الخطأ؟ 🔍</h3><div class="bh-code" dir="ltr">'+g.c.map(function(l,k){return '<button type="button" data-k="'+k+'"><i>'+(k+1)+'</i><code>'+esc(l)+'</code></button>'}).join("")+'</div><div class="bh-msg"></div></div>');
    title("صيّاد الأخطاء");
    Array.prototype.forEach.call(b.querySelectorAll(".bh-code button"),function(x){x.onclick=function(){if(done)return;done=true;var k=+x.dataset.k,ok=k===g.b,t=(Date.now()-t0)/1000;
     b.querySelector('[data-k="'+g.b+'"]').classList.add("ok");if(!ok)x.classList.add("bad");
@@ -118,7 +125,7 @@ function sortcode(){setup("رتّب الكود 🧩","الأسطر مبعثرة!
  function turn(){if(ti>=turns.length){podium("رتّب الكود",P,sortcode);return}var tr=turns[ti],i=0;
   function go(){if(i>=tr.list.length){ti++;if(ti<turns.length)pass(P[turns[ti].p],turn);else turn();return}
    var g=tr.list[i],order=shuffle(g.c.map(function(l,k){return k})),built=[],errs=0,t0=Date.now();
-   var b=open('<div class="sc"><div class="bh-hud"><span>'+esc(P[tr.p].n)+'</span><span>'+(i+1)+'/'+tr.list.length+'</span><b>'+P[tr.p].s+'</b></div><h3>🎯 '+esc(g.t)+'</h3><div class="sc-out" dir="ltr"></div><div class="sc-pool" dir="ltr">'+order.map(function(k){return '<button type="button" data-k="'+k+'"><code>'+esc(g.c[k].trim())+'</code></button>'}).join("")+'</div><div class="bh-msg"></div></div>');
+   var b=open('<div class="sc"><div class="bh-hud"><span>'+esc(P[tr.p].n)+'</span><span>'+(i+1)+'/'+tr.list.length+'</span><b>'+P[tr.p].s+'</b></div>'+phImg(g.t+' '+g.c.join(' '),'ar-ph sm')+'<h3>🎯 '+esc(g.t)+'</h3><div class="sc-out" dir="ltr"></div><div class="sc-pool" dir="ltr">'+order.map(function(k){return '<button type="button" data-k="'+k+'"><code>'+esc(g.c[k].trim())+'</code></button>'}).join("")+'</div><div class="bh-msg"></div></div>');
    title("رتّب الكود");var out=b.querySelector(".sc-out");
    Array.prototype.forEach.call(b.querySelectorAll(".sc-pool button"),function(x){x.onclick=function(){var k=+x.dataset.k,need=built.length;
     if(g.c[k].trim()===g.c[need].trim()){built.push(k);x.remove();out.insertAdjacentHTML("beforeend",'<div class="sc-l"><i>'+(need+1)+'</i><code>'+esc(g.c[need])+'</code></div>');SND.tick();vib(10);
@@ -128,6 +135,6 @@ function sortcode(){setup("رتّب الكود 🧩","الأسطر مبعثرة!
   go()}
  if(P.length>1)pass(P[0],turn);else turn()})}
 
-window.RLArena={kahoot:kahoot,bughunt:bughunt,sortcode:sortcode};
+window.RLArena={kahoot:kahoot,bughunt:bughunt,sortcode:sortcode,ph:phImg};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-arena]");if(!b)return;e.preventDefault();window.RLArena[b.dataset.arena]()});
 })();

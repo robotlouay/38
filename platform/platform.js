@@ -56,7 +56,9 @@ function tryAnswer(q,ans){
   return next();
 }
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open("robotlouay",1);r.onupgradeneeded=function(){r.result.createObjectStore("k")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
-function keyGet(){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k").objectStore("k").get(book);t.onsuccess=function(){if(t.result)return res(t.result);var u=db.transaction("k").objectStore("k").get(book==="ard"?"38":"ard");u.onsuccess=function(){res(u.result||null)};u.onerror=function(){res(null)}};t.onerror=function(){res(null)}})}).catch(function(){return null})}
+function sessOk(){try{return sessionStorage.getItem("rl_sess")==="1"}catch(e){return false}}
+function sessSet(){try{sessionStorage.setItem("rl_sess","1")}catch(e){}}
+function keyGet(){if(!sessOk())return Promise.resolve(null);return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k").objectStore("k").get(book);t.onsuccess=function(){if(t.result)return res(t.result);var u=db.transaction("k").objectStore("k").get(book==="ard"?"38":"ard");u.onsuccess=function(){res(u.result||null)};u.onerror=function(){res(null)}};t.onerror=function(){res(null)}})}).catch(function(){return null})}
 function keyPut(k){return idb().then(function(db){return new Promise(function(res){var t=db.transaction("k","readwrite");t.objectStore("k").put(k,"ard");t.objectStore("k").put(k,"38");t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
 function keyDel(){return idb().then(function(db){db.transaction("k","readwrite").objectStore("k").delete("ard");db.transaction("k","readwrite").objectStore("k").delete("38")}).catch(function(){})}
 function decryptPage(k,box){
@@ -100,7 +102,7 @@ function canCert(){return DATA&&count()>=total()&&quizzesPassed()>=DATA.chapters
 function badges(){var c=count(),h=Math.ceil(total()/2),qp=DATA?quizzesPassed():0;return[
  ["🚀","أول خطوة",c>=1],["🔥","5 إنجازات",c>=5],["💡","10 إنجازات",c>=10],["📅","3 أيام متتالية",streak()>=3],
  ["🧠","أول اختبار",qp>=1],["⭐","نصف الطريق",c>=h],["🎯","كل الاختبارات",DATA&&qp>=DATA.chapters.length],["🏆","الكتاب كاملاً",c>=total()]]}
-function hasKey(){return !!(lsGet("rl_key_ard",null)||lsGet("rl_key_38",null))}
+function hasKey(){return sessOk()&&!!(lsGet("rl_key_ard",null)||lsGet("rl_key_38",null))}
 function isFree(id){return DATA&&DATA.free.indexOf(id)>=0}
 
 /* ===== الشريط السفلي (تطبيق) ===== */
@@ -223,8 +225,8 @@ function bindInstall(r){var b=$("#rlInstall",r);if(b)b.onclick=function(){if(def
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/38/sw.js",{scope:"/38/"}).catch(function(){})});
 
 /* ===== بوابة مفتاح الكتاب ===== */
-function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-book" src="/38/platform/book-'+(book==="ard"?"ard":"38")+'.webp" alt="كتاب «'+B.name+'»"><div class="rl-gate-ic">🔑</div><h2>هذا المحتوى لأصحاب كتاب «'+B.name+'»</h2>'+
- '<p>أجب عن سؤال واحد من كتابك المطبوع، وتُفتح لك كل الفيديوهات والمحتوى في الكتابين على هذا الهاتف.</p>'+
+function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-book" src="/38/platform/book-'+(book==="ard"?"ard":"38")+'.webp" alt="كتاب «'+B.name+'»"><div class="rl-gate-ic">🔑</div><h2>🔒 منصّة خاصّة بأصحاب كتاب «'+B.name+'»</h2>'+
+ '<div class="rl-owner"><b>هذا الموقع ليس عاماً.</b> كل الفيديوهات والمخططات والأكواد هنا مكمّلة للكتاب المطبوع، ولا تُفتح إلا لمن يملكه. في كل زيارة جديدة نطلب منك كلمة سرّ من كتابك — أكثر من '+(book==="38"?"150":"50")+' كلمة سرّ مختلفة تتغيّر كل مرة.</div>'+
  '<div class="rl-gq"><div class="rl-gw">📖 '+esc(q.w)+'</div><div>أكمل الجملة: «<b>'+esc(q.l)+'</b> …»</div><div class="rl-small">ما الكلمة التالية مباشرة في كتابك؟</div></div>'+
  '<input class="rl-in-name" id="rlAns" placeholder="اكتب الكلمة هنا" autocomplete="off" autocapitalize="off" dir="rtl">'+
  '<div class="rl-row"><button class="rl-btn" type="button" id="rlOpen">🔓 افتح المحتوى</button><button class="rl-btn ghost" type="button" id="rlOther">↻ سؤال آخر</button></div>'+
@@ -236,14 +238,14 @@ function mountGate(target,onOk){
  var fromBook=kind==="item"&&(!document.referrer||document.referrer.indexOf(location.host)<0);
  function draw(){target.innerHTML=gateHtml(qs[qi]);
   var gq=$(".rl-gq",target);if(gq&&qs[qi].p===itemId){gq.insertAdjacentHTML("afterbegin",'<div class="rl-same">📍 الكلمة موجودة في نفس صفحة هذا المشروع التي مسحت رمزها'+(qs[qi].pg?' — <b>صفحة '+qs[qi].pg+'</b>':'')+'</div>')}
-  if(fromBook){var g=$(".rl-gate",target);if(g)g.insertAdjacentHTML("afterbegin",'<div class="rl-welcome"><span>👋</span><div><b>أهلاً بك! وصلت من كتابك المطبوع</b><small>مرّة واحدة فقط: أجب عن السؤال، وبعدها تدخل مباشرة إلى كل الفيديوهات في كل مرة تمسح فيها أي رمز.</small></div></div>')}
+  if(fromBook){var g=$(".rl-gate",target);if(g)g.insertAdjacentHTML("afterbegin",'<div class="rl-welcome"><span>👋</span><div><b>أهلاً بك! وصلت من كتابك المطبوع</b><small>افتح كتابك، أجب عن السؤال، وتُفتح لك كل الفيديوهات والمحتوى طوال هذه الزيارة.</small></div></div>')}
   $("#rlOther",target).onclick=function(){qi=(qi+1+Math.floor(Math.random()*(qs.length-1)))%qs.length;draw()};
   var go=$("#rlOpen",target),inp=$("#rlAns",target);
   inp.addEventListener("keydown",function(e){if(e.key==="Enter")go.click()});
   go.onclick=function(){if(!subtle){say("حدّث متصفّح هاتفك لفتح المحتوى");return}
    go.disabled=true;go.textContent="… نتحقّق";
    tryAnswer(qs[qi],inp.value).then(function(k){
-    if(k){keyPut(k);lsSet("rl_key_ard",1);lsSet("rl_key_38",1);confetti();vib();say("🔓 مبروك! فُتحت كل الفيديوهات والمحتوى على هذا الهاتف");onOk(k)}
+    if(k){keyPut(k);sessSet();lsSet("rl_key_ard",1);lsSet("rl_key_38",1);confetti();vib();say("🔓 مرحباً بك يا صاحب الكتاب! المحتوى مفتوح طوال هذه الزيارة");onOk(k)}
     else{tries++;go.disabled=false;go.textContent="🔓 افتح المحتوى";inp.value="";
      say(tries>=3?"ليست الكلمة الصحيحة. جرّب سؤالاً آخر ↻":"ليست الكلمة الصحيحة، راجع كتابك 📖");if(tries>=3){tries=0;qi=(qi+1)%qs.length;setTimeout(draw,900)}}
    })}};

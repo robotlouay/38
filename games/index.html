@@ -53,7 +53,7 @@ function resSvg(a,b,m){var c=[COL[a][1],COL[b][1],COL[m][1],"#d4af37"];return '<
 function resistor(){var i=0,s=0,N=10;function q(){if(i>=N)return end("resistor",s,N,"ألوان المقاومة");hud.textContent="جولة "+(i+1)+"/"+N+" · ✓ "+s;
  var a=1+Math.floor(Math.random()*9),b=Math.floor(Math.random()*10),m=Math.floor(Math.random()*6),v=(a*10+b)*Math.pow(10,m);
  var pool=[v,(b*10+a||1)*Math.pow(10,m),(a*10+b)*Math.pow(10,(m+1)%6),(a*10+b)*Math.pow(10,(m+5)%6),((a%9+1)*10+b)*Math.pow(10,m)];pool=[...new Set(pool)].slice(0,4);var o=shuffle(pool);
- opts("ما قيمة هذه المقاومة؟",o.map(fmt),o.indexOf(v),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1300)},resSvg(a,b,m))}q()}
+ opts("ما قيمة هذه المقاومة؟",o.map(fmt),o.indexOf(v),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1300)},'<div class="ar-ph sm"><img src="/38/platform/ph/resistor.webp" alt="مقاومة حقيقية"></div>'+resSvg(a,b,m))}q()}
 /* خمّن القطعة */
 function guess(){var it=shuffle(PHL).slice(0,10),i=0,s=0;
  function q(){if(i>=it.length)return end("guess",s,it.length,"خمّن القطعة");hud.textContent="جولة "+(i+1)+"/"+it.length+" · ✓ "+s;var x=it[i],others=shuffle(PHL.filter(y=>y[0]!==x[0]&&y[1].split(" ")[0]!==x[1].split(" ")[0])).slice(0,3),o=shuffle([x].concat(others));
@@ -62,23 +62,23 @@ var PHL=[["bldc", "محرك BLDC A2212"], ["ledstrip", "شريط LED ملوّن"
 /* تحدّي 60 ثانية */
 function rush(){Promise.all([data("ard"),data("38")]).then(r=>{var bank=[];r.forEach(d=>Object.values(d.quiz).forEach(L=>bank=bank.concat(L)));bank=shuffle(bank);var i=0,s=0,t=60;
  stage.insertAdjacentHTML("beforebegin","");function tick(){t--;var bar=document.getElementById("tb");if(bar)bar.style.width=(t*100/60)+"%";hud.textContent="⏱ "+t+" ث · ✓ "+s;if(t<=0)end("rush",s,0,"تحدّي 60 ثانية")}
- timer=setInterval(tick,1000);function q(){if(t<=0)return;var x=bank[i++%bank.length];opts(x.q,x.o,x.a,ok=>{if(ok)s++;hud.textContent="⏱ "+t+" ث · ✓ "+s;setTimeout(q,ok?350:900)},'<div class="gm-timer"><i id="tb" style="width:'+(t*100/60)+'%"></i></div>')}q()})}
+ timer=setInterval(tick,1000);function q(){if(t<=0)return;var x=bank[i++%bank.length];opts(x.q,x.o,x.a,ok=>{if(ok)s++;hud.textContent="⏱ "+t+" ث · ✓ "+s;setTimeout(q,ok?350:900)},'<div class="gm-timer"><i id="tb" style="width:'+(t*100/60)+'%"></i></div>'+(window.RLArena?RLArena.ph(x.q+' '+x.o.join(' '),'ar-ph sm'):''))}q()})}
 /* قانون أوم */
 function ohm(){var i=0,s=0,N=10;function q(){if(i>=N)return end("ohm",s,N,"قانون أوم");hud.textContent="جولة "+(i+1)+"/"+N+" · ✓ "+s;
  var R=[100,220,330,470,1000,2200][Math.floor(Math.random()*6)],I=[0.005,0.01,0.02,0.015][Math.floor(Math.random()*4)],V=+(R*I).toFixed(2),k=Math.floor(Math.random()*3),qq,ans,unit;
  if(k===0){qq="مقاومة "+R+" Ω يمرّ فيها تيار "+(I*1000)+" mA. ما الجهد V؟";ans=V;unit=" V"}else if(k===1){qq="جهد "+V+" V على مقاومة "+R+" Ω. ما التيار؟";ans=I*1000;unit=" mA"}else{qq="جهد "+V+" V وتيار "+(I*1000)+" mA. ما قيمة المقاومة؟";ans=R;unit=" Ω"}
  var pool=[...new Set([ans,+(ans*2).toFixed(2),+(ans/2).toFixed(3),+(ans*10).toFixed(2)])],o=shuffle(pool);
- opts(qq,o.map(x=>x+unit),o.indexOf(ans),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1400)},'<div class="rl-small" style="text-align:center;margin-bottom:6px">V = I × R</div>')}q()}
+ opts(qq,o.map(x=>x+unit),o.indexOf(ans),ok=>{if(ok)s++;i++;setTimeout(q,ok?600:1400)},'<div class="ar-strip gm-ohm"><img src="/38/platform/ph/led-circuit.webp" alt=""><img src="/38/platform/ph/resistor.webp" alt=""><img src="/38/platform/ph/bat9v.webp" alt=""></div><div class="rl-small" style="text-align:center;margin-bottom:6px">V = I × R</div>')}q()}
 var G={resistor:resistor,guess:guess,rush:rush,ohm:ohm};
 function start(g){clearInterval(timer);cur=g;$("#menu").hidden=true;$("#play").hidden=false;stage=$("#stage");hud=$("#hud");stage.innerHTML="";G[g]();scrollTo(0,0)}
 document.querySelectorAll(".gm[data-g]").forEach(b=>b.onclick=function(){start(b.dataset.g)});
 $("#quit").onclick=function(){clearInterval(timer);$("#play").hidden=true;$("#menu").hidden=false;drawBest()};
 drawBest();if(location.hash==="#resistor")start("resistor");
 })();
-</script><script src="/38/platform/arena.js?v=8" defer></script>
+</script><script src="/38/platform/arena.js?v=9" defer></script>
 <script>
 (function(){var FREE="guess";
-function key(){try{return !!(JSON.parse(localStorage.getItem("rl_key_ard"))||JSON.parse(localStorage.getItem("rl_key_38")))}catch(e){return false}}
+function key(){try{if(sessionStorage.getItem("rl_sess")!=="1")return false;return !!(JSON.parse(localStorage.getItem("rl_key_ard"))||JSON.parse(localStorage.getItem("rl_key_38")))}catch(e){return false}}
 function marks(){document.querySelectorAll(".gm").forEach(function(b){var id=b.dataset.g||b.dataset.arena,old=b.querySelector(".gm-lk");if(old)old.remove();
  if(id===FREE&&!key())b.insertAdjacentHTML("beforeend",'<em class="gm-lk free">مجانية للتجربة</em>');
  else if(id!==FREE&&!key())b.insertAdjacentHTML("beforeend",'<em class="gm-lk">🔒 لأصحاب الكتاب</em>')})}
