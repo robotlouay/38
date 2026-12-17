@@ -1,7 +1,7 @@
 /* منصة robotlouay v3 — مفتاح الكتاب، تقدّم، اختبارات المحاور، شهادة، تطبيق هاتف. لا تغيّر أي رابط. */
 (function(){
 "use strict";
-var V="6";
+var V="7";
 var STORE={ard:"https://fekra-shop-1.converty.shop/product/ktb-ssyt-l-rdwynw",b38:"https://fekra-shop-1.converty.shop/product/ktb-38-mshrwaa-fy-shhr",pack:"https://fekra-shop-1.converty.shop/product/bq-htrf-lrwbwtt-lmtkml-2-fy-1"};
 var path=location.pathname, m, kind="other", itemId=null;
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -44,6 +44,7 @@ var subtle=window.crypto&&crypto.subtle;
 function ub(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function bu(u){var s="";u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function norm(s){return String(s).replace(/[ؗ-ًؚ-ْـ]/g,"").replace(/[إأآٱا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase().replace(/[^ء-يa-z0-9]/g,"")}
+window.RLTry=function(q,ans,bk){q.bk=bk;return tryAnswer(q,ans)};
 function tryAnswer(q,ans){
   var base=norm(ans); if(!base)return Promise.resolve(null);
   var vars=[base]; if(base.indexOf("ال")===0)vars.push(base.slice(2)); else vars.push("ال"+base);
@@ -51,8 +52,10 @@ function tryAnswer(q,ans){
   var i=0;
   function next(){ if(i>=vars.length)return Promise.resolve(null); var v=vars[i++];
     return subtle.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]).then(function(km){
-      return subtle.deriveKey({name:"PBKDF2",salt:ub(q.s),iterations:DATA.iter||120000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["unwrapKey"])
-    }).then(function(kek){return subtle.unwrapKey("raw",ub(q.k),kek,{name:"AES-GCM",iv:ub(q.i)},"AES-GCM",false,["decrypt"])}).then(function(k){return k},function(){return next()})}
+      return subtle.deriveKey({name:"PBKDF2",salt:ub(q.s),iterations:DATA.iter||120000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["unwrapKey","decrypt"])
+    }).then(function(kek){return subtle.unwrapKey("raw",ub(q.k),kek,{name:"AES-GCM",iv:ub(q.i)},"AES-GCM",false,["decrypt"]).then(function(k){
+      if(!q.t)return k;
+      return subtle.decrypt({name:"AES-GCM",iv:ub(q.ti)},kek,ub(q.t)).then(function(b){lsSet("rl_own_"+(q.bk||book),new TextDecoder().decode(b));return k},function(){return k})})}).then(function(k){return k},function(){return next()})}
   return next();
 }
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open("robotlouay",1);r.onupgradeneeded=function(){r.result.createObjectStore("k")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
@@ -224,6 +227,21 @@ function installHtml(){if(standalone)return "";var ios=/iphone|ipad|ipod/i.test(
 function bindInstall(r){var b=$("#rlInstall",r);if(b)b.onclick=function(){if(deferred){deferred.prompt();deferred=null}else say("من قائمة المتصفح ⋮ اختر «إضافة إلى الشاشة الرئيسية»",5000)}}
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/38/sw.js",{scope:"/38/"}).catch(function(){})});
 
+
+/* ===== الملف الشخصي: الاسم + الولاية مرّة واحدة على هذا الهاتف ===== */
+var WIL=["أريانة","باجة","بن عروس","بنزرت","تطاوين","توزر","تونس","جندوبة","زغوان","سليانة","سوسة","سيدي بوزيد","صفاقس","قابس","قبلي","القصرين","قفصة","القيروان","الكاف","مدنين","المنستير","منوبة","المهدية","نابل","خارج تونس"];
+function prof(){return lsGet("rl_prof",null)}
+function askProfile(cb){if(prof()){cb&&cb();return}
+ var card=showModal('<div class="rl-prof"><div class="rl-gate-ic">👤</div><h2>عرّفنا بنفسك — مرّة واحدة فقط</h2><p class="rl-small">يُحفظ اسمك على هذا الهاتف فقط، ويُكتب على شهاداتك وفي ترتيب تونس. في الزيارات القادمة نطلب منك كلمة السرّ فقط.</p>'+
+  '<input class="rl-in-name" id="pfF" maxlength="20" placeholder="الاسم" autocomplete="given-name"><input class="rl-in-name" id="pfL" maxlength="20" placeholder="اللقب" autocomplete="family-name">'+
+  '<select class="rl-in-name" id="pfW"><option value="">اختر ولايتك</option>'+WIL.map(function(w){return '<option>'+w+'</option>'}).join("")+'</select>'+
+  '<div class="rl-pf-err" id="pfE"></div><button class="rl-btn" type="button" id="pfGo" style="width:100%">✔ احفظ وادخل</button></div>');
+ var x=$(".rl-x",modal);if(x)x.style.display="none";
+ $("#pfGo",card).onclick=function(){var f=$("#pfF",card).value.trim(),l=$("#pfL",card).value.trim(),w=$("#pfW",card).value,E=$("#pfE",card),C=window.RLClean;
+  var a=C?C.name(f):{ok:f.length>1},b=C?C.name(l):{ok:l.length>1};
+  if(!a.ok){E.textContent="الاسم: "+(a.why||"غير صالح");return}if(!b.ok){E.textContent="اللقب: "+(b.why||"غير صالح");return}if(!w){E.textContent="اختر ولايتك";return}
+  lsSet("rl_prof",{f:f,l:l,w:w,t:Date.now()});if(!lsGet("rl_name",""))lsSet("rl_name",f+" "+l);
+  closeModal();say("👋 أهلاً "+f+"! بالتوفيق في مشاريعك");cb&&cb()}}
 /* ===== بوابة مفتاح الكتاب ===== */
 function gateHtml(q){return '<div class="rl-gate"><img class="rl-gate-book" src="/38/platform/book-'+(book==="ard"?"ard":"38")+'.webp" alt="كتاب «'+B.name+'»"><div class="rl-gate-ic">🔑</div><h2>🔒 منصّة خاصّة بأصحاب كتاب «'+B.name+'»</h2>'+
  '<div class="rl-owner"><b>هذا الموقع ليس عاماً.</b> كل الفيديوهات والمخططات والأكواد هنا مكمّلة للكتاب المطبوع، ولا تُفتح إلا لمن يملكه. في كل زيارة جديدة نطلب منك كلمة سرّ من كتابك — أكثر من '+(book==="38"?"150":"50")+' كلمة سرّ مختلفة تتغيّر كل مرة.</div>'+
@@ -245,7 +263,7 @@ function mountGate(target,onOk){
   go.onclick=function(){if(!subtle){say("حدّث متصفّح هاتفك لفتح المحتوى");return}
    go.disabled=true;go.textContent="… نتحقّق";
    tryAnswer(qs[qi],inp.value).then(function(k){
-    if(k){keyPut(k);sessSet();lsSet("rl_key_ard",1);lsSet("rl_key_38",1);confetti();vib();say("🔓 مرحباً بك يا صاحب الكتاب! المحتوى مفتوح طوال هذه الزيارة");onOk(k)}
+    if(k){keyPut(k);sessSet();lsSet("rl_key_ard",1);lsSet("rl_key_38",1);confetti();vib();say("🔓 مرحباً بك يا صاحب الكتاب! المحتوى مفتوح طوال هذه الزيارة");askProfile(function(){onOk(k)})}
     else{tries++;go.disabled=false;go.textContent="🔓 افتح المحتوى";inp.value="";
      say(tries>=3?"ليست الكلمة الصحيحة. جرّب سؤالاً آخر ↻":"ليست الكلمة الصحيحة، راجع كتابك 📖");if(tries>=3){tries=0;qi=(qi+1)%qs.length;setTimeout(draw,900)}}
    })}};
@@ -306,7 +324,7 @@ function homePage(){
  dash.innerHTML=(unlocked?'':'<div class="rl-unlock"><div><b>🔑 فعّل كتابك</b><br><small>أجب عن سؤال واحد من كتابك المطبوع لتفتح كل '+B.units+'. أوّل '+DATA.free.length+' مجانية للتجربة.</small></div><button class="rl-btn" type="button" id="rlAct">فعّل الآن</button></div>')+
  '<div class="rl-grid"><div class="rl-box"><h3>🏅 لوحة تقدّمك</h3><div class="rl-small">'+c+' من '+total()+' · '+points()+' نقطة · '+L[1]+' '+L[2]+' · 🔥 '+streak()+' يوم</div><div class="rl-bar"><i style="width:'+pct()+'%"></i></div>'+
  '<div class="rl-cont">'+(D.last?'<a class="rl-btn" href="'+esc(D.last.p)+'">↩ أكمل: '+esc((D.last.t||"").trim().slice(0,34))+'</a>':'<span class="rl-small">ابدأ بأي '+B.unit+' ثم اضغط «'+B.doneVerb+'».</span>')+'<button class="rl-btn ghost" type="button" id="rlOpenP">🎓 الاختبارات والشهادة</button></div>'+
- '<a class="rl-partsl" href="/38/parts/"><img src="/38/platform/ph/esp32.webp" alt=""><img src="/38/platform/ph/sg90.webp" alt=""><img src="/38/platform/ph/dht11.webp" alt=""><span><b>📷 مكتبة القطع الحقيقية</b><small>صور حقيقية لأكثر من 70 قطعة</small></span></a><h3 style="margin-top:18px">📱 كيف تستعمل المنصة؟</h3><div class="rl-steps"><div class="rl-step"><b>1</b>امسح رمز QR في صفحة الكتاب</div><div class="rl-step"><b>2</b>شاهد الفيديو وطبّق التوصيل</div><div class="rl-step"><b>3</b>انسخ الكود أو البلوكات واختبر نفسك</div></div></div>'+
+ '<div class="rl-comm"><a href="/38/rank/" class="rl-comm-a r"><b>🏆</b><span>ترتيب تونس<small>نقاطك بين أصحاب الكتابين في ولايتك</small></span></a><a href="/38/ask/" class="rl-comm-a q"><b>💬</b><span>فضاء الأسئلة<small>اسأل وساعد أصحاب الكتاب</small></span></a></div>'+'<a class="rl-partsl" href="/38/parts/"><img src="/38/platform/ph/esp32.webp" alt=""><img src="/38/platform/ph/sg90.webp" alt=""><img src="/38/platform/ph/dht11.webp" alt=""><span><b>📷 مكتبة القطع الحقيقية</b><small>صور حقيقية لأكثر من 70 قطعة</small></span></a><h3 style="margin-top:18px">📱 كيف تستعمل المنصة؟</h3><div class="rl-steps"><div class="rl-step"><b>1</b>امسح رمز QR في صفحة الكتاب</div><div class="rl-step"><b>2</b>شاهد الفيديو وطبّق التوصيل</div><div class="rl-step"><b>3</b>انسخ الكود أو البلوكات واختبر نفسك</div></div></div>'+
  '<div class="rl-side"><div class="rl-feed" id="rlFeed"><h3>📣 آخر الأحداث</h3><div class="rl-small">…</div></div>'+
  '<div class="rl-promo"><img class="rl-promo-img" src="/38/platform/books-pack.webp" alt="الكتابان" loading="lazy"><h3>📘 «'+B.other+'»</h3><div>'+B.otherPitch+'</div><div class="rl-price">🎁 الكتابان معاً بـ <b>60 د.ت</b> بدل <s>65</s> · الدفع عند الاستلام</div><a class="rl-fk" href="'+STORE.pack+'" target="_blank" rel="noopener"><img src="/38/platform/fekra.png" alt="" height="22">اطلب من متجر فكرة</a><div class="rl-small" style="color:#fff">أو <a class="rl-ln" href="'+B.otherBuy+'" target="_blank" rel="noopener">الكتاب وحده</a> · <a class="rl-ln" href="'+B.otherHome+'">منصّته</a></div></div>'+
  '<div class="rl-box"><div class="rl-author"><img class="av" src="/38/platform/louay.jpg" alt="لؤي النصري" width="64" height="64" loading="lazy"><div><b>لؤي النصري · <span dir="ltr">@robotlouay</span></b><ul><li>🥇 الأول وطنياً في الروبوتيك 2023 و2025</li><li>🏅 المرتبة الأولى في المسابقة الوطنية للبحوث 2026</li><li>🎓 معتمد من عمادة المهندسين التونسيين</li></ul><a class="rl-chip" href="https://www.instagram.com/robotlouay/" target="_blank" rel="noopener">تابعني على إنستغرام</a></div></div></div></div></div>';

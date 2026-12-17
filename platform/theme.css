@@ -397,3 +397,12 @@ header.hero .num{animation:rlglow 3s ease-in-out infinite}
 }
 @media (min-width:700px) and (max-width:899px){.rl-banner{max-width:560px;margin-inline:auto!important}}
 @media (prefers-reduced-motion:reduce){.rl-tabs .on svg,.gm-ph img,header.hero .num,.rl-rv.in h2 .ic{animation:none!important}}
+.rl-prof{text-align:center}.rl-prof h2{margin:6px 0}
+.rl-prof .rl-in-name{display:block;width:100%;box-sizing:border-box;margin:8px 0;font-size:16px}
+.rl-prof select.rl-in-name{appearance:auto;background:#fff;color:#0b1220}
+.rl-pf-err{color:#e11d48;font-weight:800;min-height:22px;font-size:14px}
+.rl-comm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.rl-comm-a{display:flex;align-items:center;gap:8px;border-radius:16px;padding:12px 10px;color:#fff!important;text-decoration:none;box-shadow:0 10px 24px rgba(6,10,24,.18);transition:transform .18s}
+.rl-comm-a:active{transform:scale(.97)}
+.rl-comm-a b{font-size:26px;animation:rlbob 2.6s ease-in-out infinite}.rl-comm-a span{font-weight:900;font-size:15px;line-height:1.3}.rl-comm-a small{display:block;font-weight:600;font-size:11.5px;opacity:.85}
+.rl-comm-a.r{background:linear-gradient(135deg,#f59e0b,#ef4444)}.rl-comm-a.q{background:linear-gradient(135deg,#2563eb,#7c3aed)}
